@@ -44,16 +44,47 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 .kbd{background:#2b1220;color:#fff;border-radius:5px;padding:1px 7px;font-family:monospace;font-size:13px}
 footer{padding:26px;text-align:center;color:var(--mut)}
 details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fffafc}summary{cursor:pointer;font-weight:700;color:var(--ac2)}
+
+.pill{display:inline-block;border-radius:20px;padding:3px 12px;font-weight:700;font-size:13px;background:#fce7f1;color:var(--ac2);margin:2px}
+.pill.ok{background:#dcfce7;color:#15803d}.pill.bad{background:#fee2e2;color:#b91c1c}
+tr.grouprow td{background:#fce7f1;font-weight:800;color:var(--ac2);cursor:pointer}
+td input.cell{width:90px;padding:5px;border:1px solid var(--ac);border-radius:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{text-align:center;font-weight:800;color:var(--ac2);padding:6px}
+.cal .day{border:1px solid var(--line);border-radius:10px;min-height:86px;padding:6px;cursor:pointer;background:#fff}
+.cal .day:hover{border-color:var(--ac)}.cal .day.sel{box-shadow:0 0 0 2px var(--ac)}
+.cal .day.other{opacity:.4}.cal .day.today{background:#fff0f6}
+.cal .ev{display:block;background:var(--ac);color:#fff;border-radius:6px;padding:1px 6px;font-size:12px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timeline{border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.timeline .hour{display:grid;grid-template-columns:64px 1fr;border-bottom:1px dashed #f3d7e4;min-height:42px}
+.timeline .hour b{padding:8px;color:var(--mut);font-size:13px}
+.timeline .slot{padding:5px;border-left:1px solid var(--line);cursor:pointer}
+.timeline .slot:hover{background:#fff0f6}
+.gantt{border:1px solid var(--line);border-radius:11px;overflow:auto;background:#fff}
+.grow{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid #f3d7e4;min-height:44px}
+.grow .gname{padding:9px;font-weight:700;border-right:1px solid var(--line);cursor:pointer}
+.grow .gname.sel{background:#fce7f1}
+.gtrack{position:relative;background:repeating-linear-gradient(90deg,#fff 0,#fff calc(100%/14 - 1px),#f3d7e4 calc(100%/14 - 1px),#f3d7e4 calc(100%/14))}
+.gbar{position:absolute;top:8px;height:26px;border-radius:8px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;padding:0 8px;cursor:grab;user-select:none;touch-action:none;overflow:hidden;white-space:nowrap}
+.gbar:active{cursor:grabbing}.gbar .prog{position:absolute;left:0;top:0;bottom:0;background:rgba(0,0,0,.28)}
+.gbar span{position:relative;z-index:1}
+.sheetwrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table.sheet{border-collapse:collapse}table.sheet th,table.sheet td{border:1px solid #f3d7e4;padding:0;min-width:92px}
+table.sheet th{background:#fce7f1;padding:7px;text-align:center;cursor:default}
+table.sheet td.rowh{background:#fce7f1;font-weight:800;text-align:center;min-width:44px;padding:7px}
+table.sheet input{width:100%;border:0;padding:8px;font-size:14px;background:transparent;text-align:right}
+table.sheet input:focus{outline:2px solid var(--ac);background:#fff0f6;text-align:left}
+table.sheet td.err input{color:var(--bad);font-weight:700}
 .aclist{border:1px solid var(--line);border-radius:9px;margin-top:4px;overflow:hidden}.aclist div{padding:8px 12px;cursor:pointer;background:#fff}.aclist div:hover{background:#fce7f1}
 </style></head><body>
 <div class="banner">誠實標示：本站是依原版公開文件規格重現的<b>學習展示站，不是原版軟體</b>；未安裝、未執行原版 Blazor 元件。下方每個元件都在你的瀏覽器裡真的運作（排序、篩選、驗證、圖表重繪都是真計算），目的是讓你先摸到「Radzen 元件用起來是什麼感覺」。原版：<a href="https://github.com/radzenhq/radzen-blazor">radzenhq/radzen-blazor</a>（MIT，免費可商用）。</div>
 <header><h1>Radzen Blazor 展示站 — 元件遊樂場</h1>
 <p>Radzen Blazor 是免費開源的 Blazor 元件庫：原版宣稱 160+ 原生 C# 元件（DataGrid 資料表格、Scheduler 行事曆、Gantt 甘特圖、試算表、30+ 種圖表），支援 .NET 9／10／11 與 Server／WebAssembly／MAUI Hybrid。Blazor 是微軟讓你「用 C# 寫網頁前端」不用寫 JavaScript 的框架，Radzen 則是幫它補齊企業級 UI 元件的那一套。</p>
-<p><b>怎麼玩：</b>① DataGrid 點欄位標題排序、用篩選框縮小結果、勾選列、匯出 CSV → ② 表單故意打錯看驗證訊息，填對送出看摘要與產生的 Razor 程式碼 → ③ 圖表切換長條／折線／圓餅，拉滑桿即時重繪。</p></header>
-<nav><a href="#grid">📊 DataGrid 表格</a><a href="#form">📝 表單驗證</a><a href="#chart">📈 圖表</a><a href="#misc">🧩 其他元件</a><a href="#learn">📚 白話教學</a><a href="#cover">✅ 覆蓋清單</a></nav>
+<p><b>怎麼玩：</b>① DataGrid 點欄位標題排序、用篩選框縮小結果、勾選列、匯出 CSV → ② 表單故意打錯看驗證訊息，填對送出看摘要與產生的 Razor 程式碼 → ③ 圖表切換 8 種圖型（長條／折線／面積／堆疊／散佈／雷達／圓餅／甜甜圈），拉滑桿即時重繪。④ 新增 DataGrid 分組＋行內編輯、Scheduler 日／月檢視、Gantt 甘特圖（可拖）、Spreadsheet 試算表（公式真計算）。</p></header>
+<nav><a href="#grid">📊 DataGrid 表格</a><a href="#form">📝 表單驗證</a><a href="#chart">📈 圖表</a><a href="#misc">🧩 其他元件</a><a href="#grid2">🗂 分組/行內編輯</a><a href="#advanced">📅 行事曆/Gantt/試算表</a><a href="#learn">📚 白話教學</a><a href="#cover">✅ 覆蓋清單</a></nav>
 <main>
 <section class="card" id="grid"><h2>📊 1. RadzenDataGrid 資料表格（真排序／篩選／分頁）</h2>
-<p class="muted">42 筆商品資料（本站示範資料，非真實商家）。<b>點欄位標題</b>切換升序／降序；篩選框即時過濾；可勾選列、刪除勾選、新增一筆、匯出目前篩選結果成 CSV 下載。原版 DataGrid 還支援欄位拖曳、分組、虛擬捲動、行內編輯——本站重現核心迴圈，差異見覆蓋清單。</p>
+<p class="muted">42 筆商品資料（本站示範資料，非真實商家）。<b>點欄位標題</b>切換升序／降序；篩選框即時過濾；可勾選列、刪除勾選、新增一筆、匯出目前篩選結果成 CSV 下載。原版 DataGrid 還支援欄位拖曳、虛擬捲動——本站另在第 2 節重現<b>分組與行內編輯</b>，差異見覆蓋清單。</p>
 <div class="row">
 <input type="search" id="gSearch" placeholder="全域搜尋：試打「鍵盤」「3C」「耳機」…" style="flex:2;min-width:200px">
 <select id="gCat" style="flex:1;min-width:140px"><option value="">全部分類</option></select>
@@ -82,7 +113,26 @@ details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin
 &lt;/RadzenDataGrid&gt;</pre>
 <p class="muted">重點：排序、篩選、分頁都是元件內建，開 AllowSorting／AllowFiltering 就有，不用自己寫。本站用 JavaScript 重現同樣的操作感。</p></details>
 </section>
-<section class="card" id="form"><h2>📝 2. RadzenTemplateForm 表單驗證（真驗證）</h2>
+
+<section class="card" id="grid2"><h2>🗂 2. DataGrid 分組＋行內編輯（真互動）</h2>
+<p class="muted">對應原版 <span class="kbd">AllowGrouping</span> 與行內編輯（EditMode）。選分組方式，點群組標題展開／收合，每組自動算小計；按「✏️ 編輯」直接在列上改售價／庫存，儲存後上方主表格同步更新（同一份資料）。</p>
+<div class="row"><label class="muted">分組方式</label>
+<select id="grpBy" style="width:auto"><option value="cat">依分類分組</option><option value="stock">依庫存狀態分組</option><option value="none">不分組</option></select>
+<button class="ghost small" id="grpExpand">全部展開</button><button class="ghost small" id="grpCollapse">全部收合</button>
+<span class="muted" id="grpInfo"></span></div>
+<div class="tblwrap"><table id="grpTable"></table></div>
+<details><summary>Blazor 寫法對照</summary><pre>&lt;RadzenDataGrid Data="@products" TItem="Product"
+    AllowGrouping="true" EditMode="DataGridEditMode.Single"
+    RowUpdate="@OnRowUpdate"&gt;
+  &lt;GroupHeaderTemplate&gt;分類：@context.Data.Key（@context.Data.Count 筆）&lt;/GroupHeaderTemplate&gt;
+  &lt;Columns&gt;
+    &lt;RadzenDataGridColumn TItem="Product" Property="Price" Title="售價"&gt;
+      &lt;EditTemplate&gt;&lt;RadzenNumeric @bind-Value="context.Price" /&gt;&lt;/EditTemplate&gt;
+    &lt;/RadzenDataGridColumn&gt;
+  &lt;/Columns&gt;
+&lt;/RadzenDataGrid&gt;</pre></details>
+</section>
+<section class="card" id="form"><h2>📝 3. RadzenTemplateForm 表單驗證（真驗證）</h2>
 <p class="muted">故意把 Email 打錯、年齡填 200、密碼太短——欄位即時紅框＋中文錯誤訊息（對應原版的 RadzenRequiredValidator／EmailValidator／NumericRangeValidator）。全部填對按送出，會跳成功通知並產生對應的 Razor 程式碼。</p>
 <div class="grid2"><div>
 <label class="f">姓名 *</label><input type="text" id="fName" placeholder="例：王小明"><div class="msg" id="mName"></div>
@@ -102,10 +152,10 @@ details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin
 <pre id="razorOut"></pre>
 <p class="muted">你改任何欄位，右邊程式碼的預設值與驗證器就跟著變——這就是 Radzen 表單元件的寫法縮影：TemplateForm 包住欄位，每個欄位掛 Validator 元件，送出時框架統一驗證。</p>
 </div></div></section>
-<section class="card" id="chart"><h2>📈 3. RadzenChart 圖表（真重繪）</h2>
-<p class="muted">六個月營收資料，兩條系列（門市／電商）。切換圖表型態、開關系列、拉滑桿改六月數值，圖立刻重算重繪；滑鼠停在圖形上看數值。</p>
+<section class="card" id="chart"><h2>📈 4. RadzenChart 圖表（真重繪）</h2>
+<p class="muted">六個月營收資料，兩條系列（門市／電商）。切換 8 種圖表型態（長條／折線／面積／堆疊長條／散佈／雷達／圓餅／甜甜圈）、開關系列、拉滑桿改六月數值，圖立刻重算重繪；滑鼠停在圖形上看數值。原版有 30+ 圖型，本站做 8 種。</p>
 <div class="row">
-<button class="small chartType" data-t="bar">長條圖</button><button class="ghost small chartType" data-t="line">折線圖</button><button class="ghost small chartType" data-t="pie">圓餅圖</button><button class="ghost small chartType" data-t="donut">甜甜圈圖</button>
+<button class="small chartType" data-t="bar">長條圖</button><button class="ghost small chartType" data-t="line">折線圖</button><button class="ghost small chartType" data-t="pie">圓餅圖</button><button class="ghost small chartType" data-t="donut">甜甜圈圖</button><button class="ghost small chartType" data-t="area">面積圖</button><button class="ghost small chartType" data-t="stacked">堆疊長條</button><button class="ghost small chartType" data-t="scatter">散佈圖</button><button class="ghost small chartType" data-t="radar">雷達圖</button>
 <label><input type="checkbox" id="sStore" checked> 門市</label><label><input type="checkbox" id="sOnline" checked> 電商</label>
 <button class="ghost small" id="cRandom">🎲 隨機一組數據</button></div>
 <div id="chartBox"></div>
@@ -119,9 +169,9 @@ details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin
       ValueProperty="Online" Title="電商" Smooth="true" /&gt;
   &lt;RadzenValueAxis Formatter="@(v =&gt; v + "萬")" /&gt;
 &lt;/RadzenChart&gt;</pre>
-<p class="muted">換圖型就是換 Series 元件（Column／Line／Pie／Donut），資料不用改。本站用 SVG 真重繪同樣的切換。</p></details>
+<p class="muted">換圖型就是換 Series 元件（Column／Line／Area／Scatter／Spider／Pie／Donut…），資料不用改。本站用 SVG 真重繪同樣的切換。</p></details>
 </section>
-<section class="card" id="misc"><h2>🧩 4. 其他常用元件（每個都能操作）</h2>
+<section class="card" id="misc"><h2>🧩 5. 其他常用元件（每個都能操作）</h2>
 <h3>Tabs 分頁籤</h3>
 <div class="tabs" id="tabs"><button data-tab="0" class="on">總覽</button><button data-tab="1">訂單</button><button data-tab="2">設定</button></div>
 <div class="tabpane" id="tabPane"></div>
@@ -141,28 +191,72 @@ details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin
 <select id="evDay" style="flex:1;min-width:110px"><option value="0">週一</option><option value="1">週二</option><option value="2">週三</option><option value="3">週四</option><option value="4">週五</option></select>
 <button class="small" id="evAdd">＋ 加入行程</button></div>
 <div class="tblwrap"><table id="schedTable"></table></div>
-<p class="muted">點行程可刪除。原版 RadzenScheduler 支援日／週／月／年檢視與拖曳，本站重現週檢視新增刪除的核心迴圈。</p>
+<p class="muted">點行程可刪除。這是週檢視；下方第 6 節另有<b>日／月檢視</b>（點日期看當日時程）。原版還支援年檢視與拖曳改期，本站未重現拖曳。</p>
 <h3>ProgressBar 進度條</h3>
 <div class="bar"><i id="progBar" style="width:0%"></i></div>
 <div class="row"><button class="small" id="progRun">▶ 開始模擬上傳</button><span class="muted" id="progTxt">尚未開始</span></div>
 </section>
-<section class="card" id="learn"><h2>📚 5. 白話教學：Radzen 到底幫你省什麼？</h2>
+
+<section class="card" id="advanced"><h2>📅 6. Scheduler 日／月檢視・Gantt 甘特圖・Spreadsheet 試算表</h2>
+
+<h3>RadzenScheduler：月檢視 ⇄ 日檢視</h3>
+<p class="muted">月檢視點任一天 → 切到該日時間軸；日檢視點時段或用表單新增行程，點行程刪除。上下月切換、回今天都真的算日期。</p>
+<div class="row">
+<button class="small" id="schMonthBtn">月檢視</button><button class="ghost small" id="schDayBtn">日檢視</button>
+<button class="ghost small" id="schPrev">◀ 上個月</button><button class="ghost small" id="schToday">今天</button><button class="ghost small" id="schNext">下個月 ▶</button>
+<b id="schTitle"></b><span class="muted" id="schInfo"></span></div>
+<div id="schBox"></div>
+<div class="row"><input type="text" id="schEvTitle" placeholder="行程名稱，例：牙醫回診" style="flex:2;min-width:170px">
+<input type="date" id="schEvDate" style="flex:1;min-width:150px">
+<select id="schEvHour" style="flex:1;min-width:100px"></select>
+<button class="small" id="schEvAdd">＋ 新增行程</button></div>
+
+<h3 style="margin-top:28px">RadzenGantt：甘特圖（拖曳移動、新增任務、進度）</h3>
+<p class="muted">直接<b>拖曳色條</b>左右移動改期（放開自動吸附到天）；點任務名選取後拉進度滑桿；下方可新增任務。深色部分＝已完成進度。原版另有相依箭頭與縮放，本站以相依標示文字呈現。</p>
+<div class="row"><span class="muted" id="ganttInfo"></span><span style="flex:1"></span>
+<label class="muted">選取任務進度 <b id="gProgVal">—</b></label>
+<input type="range" id="gProg" min="0" max="100" value="0" style="width:180px"></div>
+<div class="gantt" id="ganttBox"></div>
+<div class="row"><input type="text" id="gNewName" placeholder="新任務名稱，例：上線部署" style="flex:2;min-width:160px">
+<label class="muted">第 <input type="number" id="gNewStart" value="8" min="0" max="13" style="width:64px"> 天開始</label>
+<label class="muted">工期 <input type="number" id="gNewDur" value="3" min="1" max="14" style="width:64px"> 天</label>
+<button class="small" id="gAdd">＋ 新增任務</button><button class="ghost small" id="gDel">🗑 刪除選取任務</button></div>
+
+<h3 style="margin-top:28px">RadzenSpreadsheet：試算表（公式真計算）</h3>
+<p class="muted">點任一格直接編輯。支援公式：<span class="kbd">=SUM(B2:B7)</span>、<span class="kbd">=AVERAGE(B2:B7)</span>、<span class="kbd">=MAX/MIN/COUNT(...)</span>、<span class="kbd">=B8*1.05</span>、<span class="kbd">=(B2+B3)/2</span>。改任何數字，引用它的公式立刻重算；公式打錯或循環引用顯示 <b>#ERR</b>。原版另支援 XLSX 匯入匯出與更多函數，本站做核心公式引擎。</p>
+<div class="row"><span class="pill" id="sheetAddr">A1</span>
+<input type="text" id="sheetFormula" placeholder="公式列：點格子後這裡顯示原始內容，可在此編輯後按 Enter" style="flex:3;min-width:220px">
+<button class="ghost small" id="sheetReset">重設範例</button><button class="small" id="sheetCsv">⬇ 匯出 CSV</button>
+<span class="muted" id="sheetInfo"></span></div>
+<div class="sheetwrap"><table class="sheet" id="sheetTable"></table></div>
+<details><summary>Blazor 寫法對照（Gantt／Spreadsheet／Scheduler）</summary><pre>&lt;RadzenScheduler Data="@appointments" TItem="Appointment"
+    StartProperty="Start" EndProperty="End" TextProperty="Text"&gt;
+  &lt;RadzenMonthView /&gt;&lt;RadzenDayView /&gt;&lt;RadzenWeekView /&gt;
+&lt;/RadzenScheduler&gt;
+
+&lt;RadzenGantt Data="@tasks" TItem="ProjectTask" /&gt;
+&lt;RadzenSpreadsheet @bind-Value="@workbook" /&gt;  @* 公式、XLSX 匯入匯出 *@</pre></details>
+</section>
+<section class="card" id="learn"><h2>📚 7. 白話教學：Radzen 到底幫你省什麼？</h2>
 <details open><summary>Blazor 是什麼？為什麼需要元件庫？</summary><p>Blazor 是微軟的框架，讓你用 C#（而不是 JavaScript）寫網頁前端，程式碼在伺服器或瀏覽器 WebAssembly 裡跑。框架本身只給最基本的按鈕、輸入框；但企業系統要的是能排序篩選分頁的表格、行事曆、圖表、表單驗證——自己刻每個都要幾天。Radzen 把 160+ 個這種元件做好免費給你，拖進頁面、綁資料就能用，這就是它省的時間。</p></details>
 <details><summary>免費版跟付費的 Radzen Blazor Studio 差在哪？</summary><p>元件庫本身（radzen-blazor）是 MIT 開源、免費可商用，本站展示的就是它。付費的是 Studio：視覺化設計工具，拖拉排版、連資料庫自動產生 CRUD 頁面。不買 Studio 也能手寫 Razor 用全部元件，只是排版自己打。</p></details>
 <details><summary>DataGrid 為什麼是企業系統的命脈？</summary><p>後台系統八成畫面是「一張表＋搜尋＋編輯」。DataGrid 把排序、篩選、分頁、勾選、匯出、分組、行內編輯全包了，而且能接 EF Core 的 IQueryable 在資料庫端做分頁（資料十萬筆也不卡）。本站表格是瀏覽器端運算的教學版，操作感相同，效能路徑不同——這點誠實標明。</p></details>
 <details><summary>怎麼開始用真的 Radzen？</summary><p>① 建 Blazor 專案：<span class="kbd">dotnet new blazor</span> → ② 裝套件：<span class="kbd">dotnet add package Radzen.Blazor</span> → ③ Program.cs 註冊 <span class="kbd">builder.Services.AddRadzenComponents()</span> → ④ _Imports.razor 加 <span class="kbd">@using Radzen</span> 與 <span class="kbd">@using Radzen.Blazor</span> → ⑤ 頁面放 <span class="kbd">&lt;RadzenDataGrid&gt;</span> 綁資料。主題 CSS 記得引用，否則元件會沒樣式（新手最常踩的坑）。</p></details>
 <details><summary>跟其他 Blazor 元件庫怎麼選？</summary><p>常見對手：MudBlazor（Material 風、社群大）、Ant Design Blazor、Syncfusion／Telerik（付費、元件最全、支援好）。Radzen 的賣點：免費可商用、DataGrid／Scheduler／圖表這類企業元件齊全、有官方範例站可抄。選型看團隊熟悉度與授權預算，沒有絕對答案。</p></details>
 </section>
-<section class="card" id="cover"><h2>✅ 6. 覆蓋清單（誠實標示）</h2>
+<section class="card" id="cover"><h2>✅ 8. 覆蓋清單（誠實標示）</h2>
 <table><tr><th>原版規格項目</th><th>本站狀態</th><th>說明</th></tr>
-<tr><td>RadzenDataGrid（排序/篩選/分頁/勾選）</td><td>✅ 真互動</td><td>42 筆資料真排序篩選分頁、勾選刪除、新增、CSV 匯出；欄位拖曳/分組/虛擬捲動未重現（子集）</td></tr>
+<tr><td>RadzenDataGrid（排序/篩選/分頁/勾選/CSV）</td><td>✅ 真互動</td><td>42 筆資料真排序篩選分頁、勾選刪除、新增、CSV 匯出；欄位拖曳/虛擬捲動未重現</td></tr>
+<tr><td>DataGrid 分組 Grouping＋行內編輯</td><td>✅ 真互動</td><td>依分類/庫存狀態分組、群組收合與小計；列上改售價/庫存並同步主表，含驗證</td></tr>
 <tr><td>TemplateForm＋Validators 表單驗證</td><td>✅ 真互動</td><td>必填/Email/年齡範圍/密碼強度即時驗證，送出產生摘要與 Razor 碼</td></tr>
-<tr><td>RadzenChart（長條/折線/圓餅/甜甜圈）</td><td>✅ 真互動</td><td>SVG 真重繪、系列開關、滑桿改值、隨機數據；原版 30+ 圖型本站做 4 種（子集）</td></tr>
-<tr><td>Tabs / Dialog / Notification / AutoComplete / Tree / Steps / ProgressBar</td><td>✅ 真互動</td><td>每個都能操作，非靜態示意圖</td></tr>
-<tr><td>Scheduler 行事曆</td><td>🟡 子集</td><td>週檢視新增/刪除；日/月/年檢視與拖曳未重現</td></tr>
-<tr><td>Gantt 甘特圖、Spreadsheet 試算表、其餘 140+ 元件</td><td>⛔ 未重現</td><td>本站做最常用的核心元件，其餘僅教學提及，不假裝有</td></tr>
+<tr><td>RadzenChart 圖表</td><td>🟡 子集（8/30+ 圖型）</td><td>長條/折線/面積/堆疊/散佈泡泡/雷達/圓餅/甜甜圈，SVG 真重繪、系列開關、滑桿改值；其餘 22+ 圖型（K線、瀑布、漏斗…）未重現</td></tr>
+<tr><td>Scheduler 行事曆</td><td>✅ 真互動（子集）</td><td>週檢視＋月檢視⇄日檢視、上下月、點日新增/刪除行程；年檢視與拖曳改期未重現</td></tr>
+<tr><td>Gantt 甘特圖</td><td>✅ 真互動（子集）</td><td>拖曳色條改期吸附到天、新增/刪除任務、進度滑桿、相依標示；相依箭頭繪製與時間縮放未重現</td></tr>
+<tr><td>Spreadsheet 試算表</td><td>✅ 真互動（子集）</td><td>8×12 可編輯、SUM/AVERAGE/MAX/MIN/COUNT＋四則運算公式真重算、錯誤/循環引用偵測、CSV 匯出；XLSX 匯入匯出與完整函數庫未重現</td></tr>
+<tr><td>Tabs / Dialog / Notification / AutoComplete / Tree / Steps / ProgressBar / Rating / Switch / Slider / DropDown</td><td>✅ 真互動</td><td>每個都能操作，非靜態示意圖</td></tr>
+<tr><td>其餘約 135+ 元件（PivotDataGrid、AIChat/AIPrompt、Heatmap、Treemap、Sankey、Gauge、HtmlEditor、Upload、QRCode、GoogleMap、主題系統…）</td><td>⛔ 未重現</td><td>本站做最常用的核心元件，其餘僅教學提及，不假裝有</td></tr>
 <tr><td>真的 Blazor / C# 執行</td><td>⛔ blocked</td><td>未安裝執行原版；靜態頁無 .NET runtime，本站以 JS 重現操作感</td></tr></table>
-<p class="muted">驗收方法：DataGrid 點「售價」標題應由低到高排序、再點一次反轉；搜尋「鍵盤」只剩鍵盤商品；表單 Email 打 abc 應紅框；圖表切圓餅應變圓餅、拉滑桿數字與圖同步變。</p>
+<p class="muted"><b>覆蓋數字（誠實）</b>：原版宣稱 160+ 元件，本站真互動約 24 個元件／功能組（約 15%），但涵蓋企業後台最常用的 DataGrid、表單、圖表（8/30+ 圖型）、Scheduler、Gantt、Spreadsheet。驗收方法：DataGrid 分組點群組收合、行內編輯改價後主表同步；圖表切雷達/散佈應換圖型；月曆點一天進日檢視新增行程；甘特拖色條日期改變；試算表把 B2 改大，B8 的 SUM 與 B9 平均立刻跟著變。</p>
 </section></main>
 <footer>Radzen Blazor 學習展示站（非原版軟體）｜原版 radzenhq/radzen-blazor（MIT）｜本站為教學重現</footer>
 <div class="toastbox" id="toastBox"></div>
@@ -258,7 +352,49 @@ const COL={store:"#be185d",online:"#2563eb"};
 function drawChart(){const showS=$("sStore").checked,showO=$("sOnline").checked;
  const series=[];if(showS)series.push({name:"門市",data:store,color:COL.store});if(showO)series.push({name:"電商",data:online,color:COL.online});
  const W=860,H=340,pad=46;let svg="";
- if(chartType==="pie"||chartType==="donut"){
+
+ if(chartType==="area"||chartType==="stacked"||chartType==="scatter"||chartType==="radar"){
+  const max=Math.max(50,...series.flatMap(x=>x.data),
+    chartType==="stacked"?Math.max(...months.map((m,i)=>(showS?store[i]:0)+(showO?online[i]:0))):0)*1.15;
+  const bw=(W-pad*2)/6;
+  if(chartType==="radar"){
+   const cx=430,cy=172,R=128,axes=months;
+   for(let ring=1;ring<=4;ring++){const pts=axes.map((m,i)=>{const a=-Math.PI/2+i*Math.PI*2/6;
+     return (cx+R*ring/4*Math.cos(a))+","+(cy+R*ring/4*Math.sin(a))}).join(" ");
+    svg+=`<polygon points="${pts}" fill="none" stroke="#f3d7e4"/>`}
+   axes.forEach((m,i)=>{const a=-Math.PI/2+i*Math.PI*2/6;
+    svg+=`<line x1="${cx}" y1="${cy}" x2="${cx+R*Math.cos(a)}" y2="${cy+R*Math.sin(a)}" stroke="#f3d7e4"/><text x="${cx+(R+26)*Math.cos(a)}" y="${cy+(R+26)*Math.sin(a)+5}" text-anchor="middle" font-size="15">${m}</text>`});
+   series.forEach(sr=>{const pts=sr.data.map((v,i)=>{const a=-Math.PI/2+i*Math.PI*2/6,r=R*v/max;
+     return [cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+    svg+=`<polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="${sr.color}" fill-opacity="0.25" stroke="${sr.color}" stroke-width="3"/>`+
+     pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${sr.color}"><title>${months[i]} ${sr.name}：${sr.data[i]} 萬</title></circle>`).join("")});
+  }else if(chartType==="scatter"){
+   for(let g=0;g<=4;g++){const y=H-pad-(H-pad*2)*g/4;
+    svg+=`<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="#f3d7e4"/><text x="4" y="${y+5}" font-size="13" fill="#7a5568">${Math.round(max*g/4)}</text>`}
+   months.forEach((m,i)=>{svg+=`<text x="${pad+bw*i+bw/2}" y="${H-14}" text-anchor="middle" font-size="15">${m}</text>`});
+   series.forEach(sr=>{sr.data.forEach((v,i)=>{const x=pad+bw*i+bw/2+(sr.name==="門市"?-14:14),y=H-pad-(H-pad*2)*v/max;
+     svg+=`<circle cx="${x}" cy="${y}" r="${7+v/28}" fill="${sr.color}" fill-opacity="0.65" stroke="${sr.color}"><title>${months[i]} ${sr.name}：${v} 萬（泡泡大小=數值）</title></circle>`})});
+   svg+=`<text x="${pad}" y="24" font-size="14" fill="#7a5568">散佈／泡泡圖：每點一個月，泡泡越大營收越高</text>`;
+  }else{
+   for(let g=0;g<=4;g++){const y=H-pad-(H-pad*2)*g/4;
+    svg+=`<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="#f3d7e4"/><text x="4" y="${y+5}" font-size="13" fill="#7a5568">${Math.round(max*g/4)}</text>`}
+   months.forEach((m,i)=>{svg+=`<text x="${pad+bw*i+bw/2}" y="${H-14}" text-anchor="middle" font-size="15">${m}</text>`});
+   if(chartType==="area"){
+    series.forEach(sr=>{const pts=sr.data.map((v,i)=>[pad+bw*i+bw/2,H-pad-(H-pad*2)*v/max]);
+     svg+=`<polygon points="${pad+bw/2},${H-pad} ${pts.map(p=>p.join(",")).join(" ")} ${pad+bw*5+bw/2},${H-pad}" fill="${sr.color}" fill-opacity="0.28"/>`+
+      `<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${sr.color}" stroke-width="3"/>`+
+      pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${sr.color}"><title>${months[i]} ${sr.name}：${sr.data[i]} 萬</title></circle>`).join("")});
+   }else{ /* stacked */
+    months.forEach((m,i)=>{let base=H-pad;const x=pad+bw*i+bw*0.22,w=bw*0.56;
+     series.forEach(sr=>{const h=(H-pad*2)*sr.data[i]/max;base-=h;
+      svg+=`<rect x="${x}" y="${base}" width="${w}" height="${h}" fill="${sr.color}"><title>${m} ${sr.name}：${sr.data[i]} 萬</title></rect>
+      <text x="${x+w/2}" y="${base+h/2+5}" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">${sr.data[i]}</text>`});
+     const tot=(showS?store[i]:0)+(showO?online[i]:0);
+     svg+=`<text x="${x+w/2}" y="${base-7}" text-anchor="middle" font-size="14" font-weight="800">合計 ${tot}</text>`});
+   }
+  }
+  svg+=series.map((sr,i)=>`<rect x="${pad+i*110}" y="8" width="16" height="16" rx="3" fill="${sr.color}"/><text x="${pad+22+i*110}" y="22" font-size="15">${sr.name}</text>`).join("");
+ }else if(chartType==="pie"||chartType==="donut"){
   const totals=months.map((m,i)=>(showS?store[i]:0)+(showO?online[i]:0)),sum=totals.reduce((a,b)=>a+b,0)||1;
   const cols=["#be185d","#2563eb","#059669","#d97706","#7c3aed","#0891b2"];let ang=-Math.PI/2;const cx=280,cy=170,R=140,r=chartType==="donut"?78:0;
   totals.forEach((v,i)=>{const a2=ang+v/sum*Math.PI*2,large=v/sum>0.5?1:0;
@@ -329,4 +465,192 @@ $("progRun").onclick=()=>{let p=0;clearInterval(progTimer);$("progRun").disabled
   $("progTxt").textContent=p<100?`上傳中… ${Math.floor(p)}%`:"上傳完成 100% ✓";
   if(p>=100){clearInterval(progTimer);$("progRun").disabled=false;toast("上傳完成（RadzenProgressBar）","⬆")}},180)};
 renderGrid();renderStars();validate();renderRazor();drawChart();
+
+/* ===== DataGrid 分組 + 行內編輯 ===== */
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let collapsedGroups=new Set(),editingId=null;
+function groupKey(p){const by=$("grpBy").value;
+if(by==="cat")return p.cat;
+if(by==="stock")return p.stock===0?"缺貨":p.stock<20?"低庫存（<20）":"正常庫存";
+return "全部商品"}
+function renderGroups(){const by=$("grpBy").value;
+const groups={};products.forEach(p=>{const k=groupKey(p);(groups[k]=groups[k]||[]).push(p)});
+const keys=Object.keys(groups);
+let html="<tr><th style='cursor:default'>商品</th><th style='cursor:default'>分類</th><th style='cursor:default'>售價</th><th style='cursor:default'>庫存</th><th style='cursor:default'>庫存金額</th><th style='cursor:default'>操作</th></tr>";
+keys.forEach(k=>{const rows=groups[k],sub=rows.reduce((a,p)=>a+p.price*p.stock,0),closed=collapsedGroups.has(k);
+if(by!=="none")html+=`<tr class="grouprow" data-group="${escH(k)}"><td colspan="6">${closed?"▶":"▼"} ${escH(k)}（${rows.length} 筆）　小計庫存金額 NT$ ${sub.toLocaleString()}</td></tr>`;
+if(!closed)rows.forEach(p=>{const ed=editingId===p.id;
+html+=`<tr><td><b>${escH(p.name)}</b> <span class="muted">#${p.id}</span></td><td>${p.cat}</td>`+
+(ed?`<td><input class="cell" id="edPrice" type="number" value="${p.price}" min="0"></td><td><input class="cell" id="edStock" type="number" value="${p.stock}" min="0"></td>`
+:`<td>NT$ ${p.price.toLocaleString()}</td><td>${p.stock}</td>`)+
+`<td>NT$ ${(p.price*p.stock).toLocaleString()}</td><td>`+
+(ed?`<button class="small" data-save="${p.id}">儲存</button> <button class="ghost small" data-cancel="1">取消</button>`
+:`<button class="ghost small" data-edit="${p.id}">✏️ 編輯</button>`)+"</td></tr>"})});
+$("grpTable").innerHTML=html;
+$("grpInfo").textContent=by==="none"?`不分組，共 ${products.length} 筆`:`共 ${keys.length} 組、${products.length} 筆；點群組標題收合/展開`;
+document.querySelectorAll("[data-group]").forEach(tr=>tr.onclick=()=>{const k=tr.dataset.group;
+collapsedGroups.has(k)?collapsedGroups.delete(k):collapsedGroups.add(k);renderGroups()});
+document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editingId=+b.dataset.edit;renderGroups();
+const i=$("edPrice");if(i)i.focus()});
+document.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>{editingId=null;renderGroups()});
+document.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===+b.dataset.save);
+const price=parseInt($("edPrice").value),stock=parseInt($("edStock").value);
+if(isNaN(price)||price<0||isNaN(stock)||stock<0)return toast("售價與庫存必須是 ≥0 的數字","⚠️");
+const old=`NT$${p.price}／庫存 ${p.stock}`;p.price=price;p.stock=stock;editingId=null;
+renderGroups();renderGrid();toast(`已更新「${p.name}」：${old} → NT$${price}／庫存 ${stock}（主表已同步）`,"✏️")})}
+$("grpBy").onchange=()=>{collapsedGroups.clear();renderGroups()};
+$("grpExpand").onclick=()=>{collapsedGroups.clear();renderGroups()};
+$("grpCollapse").onclick=()=>{products.forEach(p=>collapsedGroups.add(groupKey(p)));renderGroups()};
+
+/* ===== Scheduler 日/月檢視 ===== */
+let schView="month",schCursor=new Date();schCursor.setDate(1);
+let schSel=new Date();schSel.setHours(0,0,0,0);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayOffset=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+let schEvents=[{date:dayOffset(0),hour:9,title:"週會"},{date:dayOffset(0),hour:14,title:"客戶簡報"},
+{date:dayOffset(2),hour:10,title:"牙醫回診"},{date:dayOffset(5),hour:16,title:"版本發布"},
+{date:dayOffset(-3),hour:11,title:"健身房"},{date:dayOffset(9),hour:13,title:"部門聚餐"}];
+$("schEvHour").innerHTML=Array.from({length:13},(_,i)=>i+7).map(h=>`<option value="${h}">${String(h).padStart(2,"0")}:00</option>`).join("");
+$("schEvDate").value=iso(schSel);
+function renderSch(){$("schMonthBtn").className=schView==="month"?"small":"ghost small";
+$("schDayBtn").className=schView==="day"?"small":"ghost small";
+$("schInfo").textContent=`共 ${schEvents.length} 個行程；選取日 ${iso(schSel)}`;
+if(schView==="month"){const y=schCursor.getFullYear(),m=schCursor.getMonth();
+$("schTitle").textContent=`${y} 年 ${m+1} 月`;
+const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),today=iso(new Date());
+let html=["日","一","二","三","四","五","六"].map(d=>`<div class="dow">週${d}</div>`).join("");
+for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=iso(d);
+const evs=schEvents.filter(e=>e.date===key);
+html+=`<div class="day ${d.getMonth()!==m?"other":""} ${key===iso(schSel)?"sel":""} ${key===today?"today":""}" data-day="${key}">
+<b>${d.getDate()}</b>${key===today?' <span class="pill">今天</span>':""}`+
+evs.map(e=>`<span class="ev">${String(e.hour).padStart(2,"0")}:00 ${escH(e.title)}</span>`).join("")+"</div>"}
+$("schBox").innerHTML=`<div class="cal">${html}</div><p class="muted">點任一天切到日檢視看時程。</p>`;
+document.querySelectorAll("[data-day]").forEach(el=>el.onclick=()=>{schSel=new Date(el.dataset.day+"T00:00:00");
+$("schEvDate").value=el.dataset.day;schView="day";renderSch()});
+}else{$("schTitle").textContent=`${schSel.getFullYear()} 年 ${schSel.getMonth()+1} 月 ${schSel.getDate()} 日（週${"日一二三四五六"[schSel.getDay()]}）`;
+const key=iso(schSel);let html='<div class="timeline">';
+for(let h=7;h<=19;h++){const evs=schEvents.map((e,i)=>({...e,i})).filter(e=>e.date===key&&e.hour===h);
+html+=`<div class="hour"><b>${String(h).padStart(2,"0")}:00</b><div class="slot" data-hour="${h}">`+
+(evs.map(e=>`<span class="tag" data-del-ev="${e.i}" style="cursor:pointer" title="點我刪除">📌 ${escH(e.title)} ✕</span>`).join("")||'<span class="muted" style="font-size:12px">（點此時段填入下方表單）</span>')+"</div></div>"}
+$("schBox").innerHTML=html+"</div>";
+document.querySelectorAll("[data-hour]").forEach(el=>el.onclick=e=>{if(e.target.dataset.delEv!==undefined)return;
+$("schEvHour").value=el.dataset.hour;$("schEvDate").value=key;$("schEvTitle").focus();
+toast(`已選 ${key} ${el.dataset.hour}:00，填名稱按新增`,"📅")});
+document.querySelectorAll("[data-del-ev]").forEach(el=>el.onclick=()=>{const t=schEvents[+el.dataset.delEv].title;
+schEvents.splice(+el.dataset.delEv,1);renderSch();toast("已刪除行程「"+t+"」","🗑")})}}
+$("schMonthBtn").onclick=()=>{schView="month";schCursor=new Date(schSel.getFullYear(),schSel.getMonth(),1);renderSch()};
+$("schDayBtn").onclick=()=>{schView="day";renderSch()};
+$("schPrev").onclick=()=>{if(schView==="month")schCursor.setMonth(schCursor.getMonth()-1);else schSel.setDate(schSel.getDate()-1);renderSch()};
+$("schNext").onclick=()=>{if(schView==="month")schCursor.setMonth(schCursor.getMonth()+1);else schSel.setDate(schSel.getDate()+1);renderSch()};
+$("schToday").onclick=()=>{schSel=new Date();schSel.setHours(0,0,0,0);schCursor=new Date(schSel.getFullYear(),schSel.getMonth(),1);renderSch()};
+$("schEvAdd").onclick=()=>{const t=$("schEvTitle").value.trim(),d=$("schEvDate").value,h=+$("schEvHour").value;
+if(!t||!d)return toast("先填行程名稱與日期","⚠️");
+schEvents.push({date:d,hour:h,title:t});$("schEvTitle").value="";
+schSel=new Date(d+"T00:00:00");schView="day";renderSch();toast(`行程已加入 ${d} ${h}:00`,"📅")};
+
+/* ===== Gantt ===== */
+let gTasks=[{name:"需求訪談",start:0,dur:3,prog:100,dep:""},
+{name:"UI 設計",start:2,dur:4,prog:80,dep:"需求訪談"},
+{name:"後端 API",start:4,dur:6,prog:45,dep:"需求訪談"},
+{name:"前端串接",start:7,dur:5,prog:20,dep:"UI 設計＋後端 API"},
+{name:"測試與上線",start:11,dur:3,prog:0,dep:"前端串接"}];
+let gSel=2;const GDAYS=14;
+function renderGantt(){const base=new Date();base.setHours(0,0,0,0);
+let head=`<div class="grow"><div class="gname" style="cursor:default">任務（點選取）</div><div class="gtrack" style="min-height:44px">`+
+Array.from({length:GDAYS},(_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);
+return `<span style="position:absolute;left:${i/GDAYS*100}%;top:12px;font-size:11px;color:var(--mut);padding-left:3px">${d.getMonth()+1}/${d.getDate()}</span>`}).join("")+"</div></div>";
+$("ganttBox").innerHTML=head+gTasks.map((t,i)=>{
+const s=new Date(base);s.setDate(s.getDate()+t.start);const e=new Date(base);e.setDate(e.getDate()+t.start+t.dur-1);
+return `<div class="grow"><div class="gname ${i===gSel?"sel":""}" data-gsel="${i}">${escH(t.name)}<br><small class="muted">${s.getMonth()+1}/${s.getDate()}–${e.getMonth()+1}/${e.getDate()}・${t.dur} 天${t.dep?"・相依："+escH(t.dep):""}</small></div>
+<div class="gtrack"><div class="gbar" data-gbar="${i}" style="left:${t.start/GDAYS*100}%;width:${t.dur/GDAYS*100}%" title="拖曳移動">
+<div class="prog" style="width:${t.prog}%"></div><span>${escH(t.name)} ${t.prog}%</span></div></div></div>`}).join("");
+const t=gTasks[gSel];
+$("ganttInfo").textContent=t?`選取：${t.name}（第 ${t.start+1} 天開始、工期 ${t.dur} 天、進度 ${t.prog}%）— 拖色條可改期`:"尚無任務";
+if(t){$("gProg").value=t.prog;$("gProgVal").textContent=t.prog+"%"}
+document.querySelectorAll("[data-gsel]").forEach(el=>el.onclick=()=>{gSel=+el.dataset.gsel;renderGantt()});
+document.querySelectorAll("[data-gbar]").forEach(bar=>{bar.addEventListener("pointerdown",ev=>{
+const i=+bar.dataset.gbar;gSel=i;const track=bar.parentElement,rect=track.getBoundingClientRect();
+const startX=ev.clientX,orig=gTasks[i].start;try{bar.setPointerCapture(ev.pointerId)}catch(e){}
+const move=e2=>{const delta=Math.round((e2.clientX-startX)/rect.width*GDAYS);
+gTasks[i].start=Math.max(0,Math.min(GDAYS-gTasks[i].dur,orig+delta));
+bar.style.left=(gTasks[i].start/GDAYS*100)+"%";
+$("ganttInfo").textContent=`拖曳中：${gTasks[i].name} → 第 ${gTasks[i].start+1} 天開始`};
+const up=()=>{bar.removeEventListener("pointermove",move);bar.removeEventListener("pointerup",up);
+renderGantt();toast(`「${gTasks[i].name}」已改期到第 ${gTasks[i].start+1} 天開始`,"📊")};
+bar.addEventListener("pointermove",move);bar.addEventListener("pointerup",up)})})}
+$("gProg").addEventListener("input",e=>{if(!gTasks[gSel])return;gTasks[gSel].prog=+e.target.value;renderGantt()});
+$("gAdd").onclick=()=>{const name=$("gNewName").value.trim();if(!name)return toast("先填任務名稱","⚠️");
+const start=Math.max(0,Math.min(13,parseInt($("gNewStart").value)||0));
+const dur=Math.max(1,Math.min(GDAYS-start,parseInt($("gNewDur").value)||1));
+gTasks.push({name,start,dur,prog:0,dep:""});gSel=gTasks.length-1;$("gNewName").value="";renderGantt();
+toast("任務已加入甘特圖","📊")};
+$("gDel").onclick=()=>{if(!gTasks.length)return;const t=gTasks[gSel];gTasks.splice(gSel,1);
+gSel=Math.max(0,gSel-1);renderGantt();toast("已刪除任務「"+t.name+"」","🗑")};
+
+/* ===== Spreadsheet ===== */
+const SCOLS=8,SROWS=12;let sheet={},sheetSel="A1";
+function sheetSample(){sheet={};const set=(a,v)=>sheet[a]=String(v);
+set("A1","月份");set("B1","營收(萬)");set("C1","成本(萬)");set("D1","毛利(萬)");set("E1","毛利率");
+["一月","二月","三月","四月","五月","六月"].forEach((m,i)=>{const r=i+2;
+set("A"+r,m);set("B"+r,[127,126,156,158,194,224][i]);set("C"+r,[88,86,104,109,128,145][i]);
+set("D"+r,`=B${r}-C${r}`);set("E"+r,`=D${r}/B${r}`)});
+set("A8","合計");set("B8","=SUM(B2:B7)");set("C8","=SUM(C2:C7)");set("D8","=SUM(D2:D7)");set("E8","=D8/B8");
+set("A9","月平均營收");set("B9","=AVERAGE(B2:B7)");
+set("A10","最高月營收");set("B10","=MAX(B2:B7)");
+set("A11","試打公式→");set("B11","=B8*1.05");set("C11","← 成長5%預估")}
+const addr=(c,r)=>String.fromCharCode(65+c)+(r+1);
+function parseAddr(a){const m=/^([A-H])(\d{1,2})$/.exec(a);return m?{c:m[1].charCodeAt(0)-65,r:+m[2]-1}:null}
+function cellValue(a,seen){seen=seen||new Set();
+if(seen.has(a))throw new Error("循環引用 "+a);seen.add(a);
+const raw=(sheet[a]||"").trim();if(raw==="")return 0;
+if(raw.startsWith("="))return evalFormula(raw.slice(1),seen);
+const n=Number(raw);return isNaN(n)?raw:n}
+function evalFormula(f,seen){let expr=f.toUpperCase().replace(/\s+/g,"");
+expr=expr.replace(/(SUM|AVERAGE|MAX|MIN|COUNT)\(([A-H]\d{1,2}):([A-H]\d{1,2})\)/g,(m,fn,a,b)=>{
+const A=parseAddr(a),B=parseAddr(b),vals=[];
+for(let r=Math.min(A.r,B.r);r<=Math.max(A.r,B.r);r++)
+for(let c=Math.min(A.c,B.c);c<=Math.max(A.c,B.c);c++){const v=cellValue(addr(c,r),new Set(seen));if(typeof v==="number")vals.push(v)}
+if(fn==="SUM")return "("+vals.reduce((x,y)=>x+y,0)+")";
+if(fn==="COUNT")return "("+vals.length+")";
+if(!vals.length)return "(0)";
+if(fn==="AVERAGE")return "("+(vals.reduce((x,y)=>x+y,0)/vals.length)+")";
+if(fn==="MAX")return "("+Math.max(...vals)+")";
+return "("+Math.min(...vals)+")"});
+expr=expr.replace(/[A-H]\d{1,2}/g,a=>{const v=cellValue(a,new Set(seen));
+if(typeof v!=="number")throw new Error(a+" 不是數字");return "("+v+")"});
+if(!/^[0-9.+\-*/()]+$/.test(expr))throw new Error("公式格式錯誤");
+const v=Function('"use strict";return ('+expr+")")();
+if(typeof v!=="number"||!isFinite(v))throw new Error("計算錯誤（除以零？）");
+return v}
+function fmtCell(a){const raw=(sheet[a]||"").trim();if(raw==="")return"";
+try{const v=cellValue(a);
+if(typeof v==="number"){if(a.startsWith("E")&&v>0&&v<=1)return (v*100).toFixed(1)+"%";
+return Number.isInteger(v)?v.toLocaleString():v.toFixed(2)}
+return v}catch(e){return "#ERR"}}
+function renderSheet(){let html="<tr><th></th>"+Array.from({length:SCOLS},(_,c)=>`<th>${String.fromCharCode(65+c)}</th>`).join("")+"</tr>";
+for(let r=0;r<SROWS;r++){html+=`<tr><td class="rowh">${r+1}</td>`;
+for(let c=0;c<SCOLS;c++){const a=addr(c,r),disp=fmtCell(a);
+html+=`<td class="${disp==="#ERR"?"err":""}"><input data-cell="${a}" value="${escH(disp)}" title="${escH(sheet[a]||"")}"></td>`}
+html+="</tr>"}
+$("sheetTable").innerHTML=html;
+const formulas=Object.values(sheet).filter(v=>String(v).trim().startsWith("=")).length;
+$("sheetInfo").textContent=`${Object.keys(sheet).filter(k=>sheet[k]!=="").length} 格有內容，其中 ${formulas} 格是公式（真重算）`;
+document.querySelectorAll("[data-cell]").forEach(inp=>{
+inp.addEventListener("focus",()=>{sheetSel=inp.dataset.cell;$("sheetAddr").textContent=sheetSel;
+$("sheetFormula").value=sheet[sheetSel]||"";inp.value=sheet[sheetSel]||""});
+inp.addEventListener("blur",()=>{if((sheet[inp.dataset.cell]||"")!==inp.value){
+sheet[inp.dataset.cell]=inp.value;renderSheet();
+const d=fmtCell(inp.dataset.cell);
+toast(d==="#ERR"?inp.dataset.cell+" 公式錯誤（#ERR），檢查格式或循環引用":inp.dataset.cell+" 已更新，相關公式已重算",d==="#ERR"?"⚠️":"🧮")}});
+inp.addEventListener("keydown",e=>{if(e.key==="Enter")inp.blur()})})}
+$("sheetFormula").addEventListener("keydown",e=>{if(e.key!=="Enter")return;
+sheet[sheetSel]=e.target.value;renderSheet();toast(sheetSel+" 已由公式列更新","🧮")});
+$("sheetReset").onclick=()=>{sheetSample();renderSheet();toast("試算表已重設範例","🧮")};
+$("sheetCsv").onclick=()=>{let csv="﻿";
+for(let r=0;r<SROWS;r++){csv+=Array.from({length:SCOLS},(_,c)=>fmtCell(addr(c,r))).join(",")+"\n"}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+a.download="spreadsheet.csv";a.click();toast("已匯出 spreadsheet.csv","⬇")};
+
+renderGroups();renderSch();renderGantt();sheetSample();renderSheet();
+
 </script></body></html>

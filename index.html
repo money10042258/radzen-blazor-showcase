@@ -1,67 +1,332 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radzen Blazor 展示站</title><style>:root{--ac:#be185d}*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans TC',sans-serif;background:#f6f7f9;color:#1c2430;line-height:1.6}
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radzen Blazor 展示站｜元件遊樂場（真互動學習展示）</title>
+<style>
+:root{--ac:#be185d;--ac2:#831843;--bg:#fdf2f8;--line:#f5c6da;--txt:#2b1220;--mut:#7a5568;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
 .banner{background:#fff3cd;border-bottom:3px solid #e0a800;padding:12px 20px;font-weight:600}
-header{background:var(--ac);color:#fff;padding:28px 20px}header h1{margin:0 0 8px}header a{color:#fff}
-main{max-width:1080px;margin:0 auto;padding:20px}.card{background:#fff;border:1px solid #dde2ea;border-radius:12px;padding:18px;margin:16px 0}
-.controls{display:flex;gap:10px;flex-wrap:wrap}.controls input,.controls select,.play input,.play select,input,select{padding:9px;border:1px solid #b9c2d0;border-radius:8px;font-size:15px}
-.controls input[type=search]{flex:1;min-width:200px}button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;font-size:15px}
-button.ghost{background:#e8ecf3;color:#1c2430}.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.item{background:#fff;border:1px solid #dde2ea;border-radius:12px;padding:16px;cursor:pointer}.item:hover{border-color:var(--ac)}
-.tag{display:inline-block;background:#eef1f7;border-radius:20px;padding:2px 10px;font-size:13px;margin-right:6px}.muted{color:#5b6a7d;font-size:14px}
-pre{background:#141a24;color:#d7e3f4;border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap}
-table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #dde2ea;padding:8px;text-align:left}th{cursor:pointer;background:#eef1f7}
-.st{font-weight:700;white-space:nowrap}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.bars{display:flex;gap:18px;align-items:flex-end;height:120px;margin-top:14px}.barWrap{text-align:center}.bar{width:44px;background:var(--ac);border-radius:6px 6px 0 0}
-.toast{position:fixed;right:18px;bottom:18px;background:#1c2430;color:#fff;padding:12px 18px;border-radius:10px;z-index:9}
-.star{background:none;color:#e0a800;font-size:22px;padding:2px}footer{padding:24px 20px;color:#5b6a7d;text-align:center}
-.stats{display:flex;gap:12px;flex-wrap:wrap}.stats div{background:#fff;border:1px solid #dde2ea;border-radius:10px;padding:10px 16px}
-@media(max-width:640px){header{padding:20px 14px}main{padding:12px}}</style></head><body>
-<div class="banner">誠實標示：本站依原版公開文件/README 規格重現，<b>不是原版軟體</b>；未執行、未安裝原版。mock／子集／blocked 逐項標在下方覆蓋清單。原版：<a href="https://github.com/radzenhq/radzen-blazor">radzenhq/radzen-blazor</a></div>
-<header><h1>Radzen Blazor 展示站</h1><p>免費開源 Blazor 元件庫：原版宣稱 160+ 原生 C# 元件（DataGrid、Scheduler、Gantt、試算表、30+ 圖表），支援 .NET 9/10/11、Server/WASM/MAUI Hybrid，MIT 可商用。</p>
-<p>⭐ 約 4.4k（ledger 2026-12-30：4,400）　授權：MIT　原版 repo：<a href="https://github.com/radzenhq/radzen-blazor">https://github.com/radzenhq/radzen-blazor</a></p></header>
+header{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;padding:30px 20px}
+header h1{margin:0 0 8px;font-size:30px}header p{max-width:980px;margin:6px 0}header a{color:#fde68a}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px;z-index:5;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--ac2);text-decoration:none;font-weight:700;padding:5px 10px;border-radius:20px;background:#fce7f1;font-size:14px}
+main{max-width:1120px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 4px rgba(130,20,70,.06)}
+h2{margin-top:0;color:var(--ac2)}h3{color:var(--ac2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #e3a9c4;border-radius:9px;font-size:15px;background:#fff}
+input.err{border-color:var(--bad);background:#fef2f2}.msg{font-size:13px;min-height:20px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+button{background:var(--ac);color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-size:15px;font-weight:700}
+button:hover{background:var(--ac2)}button.ghost{background:#fce7f1;color:var(--ac2)}button.small{padding:6px 11px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+pre{background:#2b0f1e;color:#fbd9e8;border-radius:11px;padding:15px;overflow:auto;white-space:pre;font-size:13.5px;line-height:1.55;max-height:480px}
+.tag{display:inline-block;background:#fce7f1;color:var(--ac2);border-radius:20px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0;font-weight:600}
+.muted{color:var(--mut);font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border-bottom:1px solid #f3d7e4;padding:8px 10px;text-align:left;white-space:nowrap}
+th{background:#fce7f1;cursor:pointer;user-select:none}th:hover{background:#fbd3e4}
+tr.selrow td{background:#fff0f6}.pager button{padding:6px 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:#fce7f1;color:var(--ac2)}.tabs button.on{background:var(--ac);color:#fff}
+.tabpane{border:1px solid var(--line);border-radius:0 11px 11px 11px;padding:16px;margin-top:-1px}
+.switch{position:relative;width:52px;height:28px;appearance:none;background:#e5c3d4;border-radius:20px;cursor:pointer;transition:.2s;vertical-align:middle}
+.switch:checked{background:var(--ac)}.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
+.switch:checked::after{left:27px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.star{font-size:28px;cursor:pointer;color:#e5c3d4;background:none;border:0;padding:2px}.star.on{color:#f59e0b}
+.bar{height:16px;background:#fce7f1;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.toastbox{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;flex-direction:column;gap:8px}
+.toast{background:#2b1220;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.modalbg{position:fixed;inset:0;background:rgba(43,18,32,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal{background:#fff;border-radius:14px;padding:24px;max-width:440px;width:92%}
+.tree ul{list-style:none;padding-left:22px}.tree li{margin:5px 0}.tree .tog{cursor:pointer;font-weight:700;color:var(--ac2)}
+.steps{display:flex;gap:0;flex-wrap:wrap}.stepdot{flex:1;text-align:center;padding:10px 4px;border-bottom:4px solid #f3d7e4;color:var(--mut);font-weight:700;min-width:90px}
+.stepdot.on{border-color:var(--ac);color:var(--ac2)}.stepdot.done{border-color:var(--ok);color:var(--ok)}
+.kbd{background:#2b1220;color:#fff;border-radius:5px;padding:1px 7px;font-family:monospace;font-size:13px}
+footer{padding:26px;text-align:center;color:var(--mut)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fffafc}summary{cursor:pointer;font-weight:700;color:var(--ac2)}
+.aclist{border:1px solid var(--line);border-radius:9px;margin-top:4px;overflow:hidden}.aclist div{padding:8px 12px;cursor:pointer;background:#fff}.aclist div:hover{background:#fce7f1}
+</style></head><body>
+<div class="banner">誠實標示：本站是依原版公開文件規格重現的<b>學習展示站，不是原版軟體</b>；未安裝、未執行原版 Blazor 元件。下方每個元件都在你的瀏覽器裡真的運作（排序、篩選、驗證、圖表重繪都是真計算），目的是讓你先摸到「Radzen 元件用起來是什麼感覺」。原版：<a href="https://github.com/radzenhq/radzen-blazor">radzenhq/radzen-blazor</a>（MIT，免費可商用）。</div>
+<header><h1>Radzen Blazor 展示站 — 元件遊樂場</h1>
+<p>Radzen Blazor 是免費開源的 Blazor 元件庫：原版宣稱 160+ 原生 C# 元件（DataGrid 資料表格、Scheduler 行事曆、Gantt 甘特圖、試算表、30+ 種圖表），支援 .NET 9／10／11 與 Server／WebAssembly／MAUI Hybrid。Blazor 是微軟讓你「用 C# 寫網頁前端」不用寫 JavaScript 的框架，Radzen 則是幫它補齊企業級 UI 元件的那一套。</p>
+<p><b>怎麼玩：</b>① DataGrid 點欄位標題排序、用篩選框縮小結果、勾選列、匯出 CSV → ② 表單故意打錯看驗證訊息，填對送出看摘要與產生的 Razor 程式碼 → ③ 圖表切換長條／折線／圓餅，拉滑桿即時重繪。</p></header>
+<nav><a href="#grid">📊 DataGrid 表格</a><a href="#form">📝 表單驗證</a><a href="#chart">📈 圖表</a><a href="#misc">🧩 其他元件</a><a href="#learn">📚 白話教學</a><a href="#cover">✅ 覆蓋清單</a></nav>
 <main>
-<section class="stats"><div>覆蓋清單 <b>38</b> 項</div><div>真能操作 <b>3</b></div><div>mock示範 <b>2</b></div><div>子集收錄 <b>29</b></div><div>blocked <b>4</b></div></section>
-<section class="card"><h2>搜尋與篩選</h2><div class="controls">
-<input type="search" id="q" placeholder="打關鍵字搜尋（例：API、元件、面試）" oninput="render()">
-<select id="cat" onchange="render()"><option value="">全部分類</option><option>AI</option><option>主題</option><option>付費</option><option>回饋</option><option>導覽</option><option>工具</option><option>版面</option><option>表單</option><option>資料</option></select></div>
-<p class="muted" id="count"></p><div class="grid2" id="items"></div></section>
-<section class="card"><h2>詳情</h2><div id="detail"><p class="muted">點任一卡片看白話說明與概念片段。</p></div></section>
-<section class="card"><h2>元件預覽場（真能操作，HTML 重現）</h2><p class="muted">下表可搜尋、點欄位排序；滑桿/評分/開關/分頁/通知都能按。這是本站用 HTML/JS 重現的長相與互動，不是原版元件。</p><div class="play">
- <label>DataGrid 搜尋 <input id="gridQ" placeholder="打名字或部門" oninput="gridRender()"></label>
- <table class="grid"><thead><tr><th onclick="gridSort('name')">姓名 ↕</th><th onclick="gridSort('dept')">部門 ↕</th><th onclick="gridSort('score')">分數 ↕</th></tr></thead><tbody id="gridBody"></tbody></table>
- <div class="row"><label>Slider <input type="range" id="sl" min="0" max="100" value="60" oninput="document.getElementById('slV').textContent=this.value"></label><b id="slV">60</b>
- <span>Rating <span id="stars"></span></span>
- <label>Switch <input type="checkbox" id="sw" checked onchange="toast(this.checked?'已開啟':'已關閉')"></label>
- <button onclick="toast('Notification：儲存成功（mock）')">跳通知</button></div>
- <div class="row"><button onclick="tabShow(0)">Tabs 一</button><button onclick="tabShow(1)">Tabs 二</button><span id="tabBody">分頁內容一：Card / Panel 類版面元件。</span></div>
- <div class="bars" id="bars"></div><p class="muted">上：Column Chart 概念預覽（原版為 C# 畫 SVG、30+ 圖表類型）</p></div></section>
-<section class="card"><h2>我的元件頁面組裝</h2><p class="muted" id="pickCount"></p><pre id="out"></pre>
-<button onclick="copyOut()">複製組裝結果</button> <button class="ghost" onclick="clearPick()">清空</button></section>
-<section class="card"><h2>編號覆蓋清單（共 38 項）</h2>
-<p class="muted">分級：真能操作＝本站真的能按能用；mock示範＝假裝流程看長相；子集收錄＝原版有、本站只收代表項；blocked＝需原版環境/外部服務，本站做不到。</p>
-<table><thead><tr><th>#</th><th>項目</th><th>分級</th></tr></thead><tbody><tr><td>1</td><td>DataGrid（資料）</td><td class=st>子集收錄</td></tr><tr><td>2</td><td>Scheduler（資料）</td><td class=st>子集收錄</td></tr><tr><td>3</td><td>Gantt（資料）</td><td class=st>子集收錄</td></tr><tr><td>4</td><td>PivotDataGrid（資料）</td><td class=st>子集收錄</td></tr><tr><td>5</td><td>Spreadsheet（資料）</td><td class=st>子集收錄</td></tr><tr><td>6</td><td>Charts 30+ 圖表（資料）</td><td class=st>子集收錄</td></tr><tr><td>7</td><td>Tree / TreeView（資料）</td><td class=st>子集收錄</td></tr><tr><td>8</td><td>AIChat（AI）</td><td class=st>子集收錄</td></tr><tr><td>9</td><td>AIPrompt / SmartPasteButton（AI）</td><td class=st>子集收錄</td></tr><tr><td>10</td><td>TextBox / TextArea / Password（表單）</td><td class=st>子集收錄</td></tr><tr><td>11</td><td>Numeric / Mask（表單）</td><td class=st>子集收錄</td></tr><tr><td>12</td><td>DatePicker / TimePicker（表單）</td><td class=st>子集收錄</td></tr><tr><td>13</td><td>Dropdown / AutoComplete / ListBox（表單）</td><td class=st>子集收錄</td></tr><tr><td>14</td><td>CheckBox / RadioButtonList / Switch（表單）</td><td class=st>子集收錄</td></tr><tr><td>15</td><td>Slider / Rating（表單）</td><td class=st>子集收錄</td></tr><tr><td>16</td><td>FileInput / Upload（表單）</td><td class=st>子集收錄</td></tr><tr><td>17</td><td>HtmlEditor（表單）</td><td class=st>子集收錄</td></tr><tr><td>18</td><td>Button / SplitButton（表單）</td><td class=st>子集收錄</td></tr><tr><td>19</td><td>Card / Panel / Fieldset（版面）</td><td class=st>子集收錄</td></tr><tr><td>20</td><td>Tabs / Accordion / Steps（版面）</td><td class=st>子集收錄</td></tr><tr><td>21</td><td>Dialog / Sidebar / Carousel（版面）</td><td class=st>子集收錄</td></tr><tr><td>22</td><td>Menu / PanelMenu / Breadcrumb（導覽）</td><td class=st>子集收錄</td></tr><tr><td>23</td><td>Notification / Alert / Tooltip（回饋）</td><td class=st>子集收錄</td></tr><tr><td>24</td><td>ProgressBar / Badge / Skeleton（回饋）</td><td class=st>子集收錄</td></tr><tr><td>25</td><td>QRCode / Barcode（工具）</td><td class=st>子集收錄</td></tr><tr><td>26</td><td>Avatar / Gravatar / GoogleMap（工具）</td><td class=st>子集收錄</td></tr><tr><td>27</td><td>9 種主題（明/暗）（主題）</td><td class=st>子集收錄</td></tr><tr><td>28</td><td>Radzen Blazor Pro / Studio（付費）</td><td class=st>子集收錄</td></tr><tr><td>29</td><td>搜尋/分類篩選元件</td><td class=st>真能操作</td></tr><tr><td>30</td><td>DataGrid 搜尋/排序預覽</td><td class=st>真能操作</td></tr><tr><td>31</td><td>Slider/Rating/Switch/Tabs/通知預覽</td><td class=st>真能操作</td></tr><tr><td>32</td><td>圖表長條預覽</td><td class=st>mock示範</td></tr><tr><td>33</td><td>Razor 片段組裝與複製</td><td class=st>mock示範</td></tr><tr><td>34</td><td>160+ 元件全部收錄</td><td class=st>子集收錄</td></tr><tr><td>35</td><td>安裝 NuGet Radzen.Blazor 實際使用</td><td class=st>blocked</td></tr><tr><td>36</td><td>AIChat 連接 AI 供應商</td><td class=st>blocked</td></tr><tr><td>37</td><td>Pro/Studio/MCP 付費功能</td><td class=st>blocked</td></tr><tr><td>38</td><td>官方線上 Demo 全站</td><td class=st>blocked</td></tr></tbody></table></section>
-</main><footer>依原版公開文件重現的學習展示站，非原版軟體；完整功能請至 <a href="https://github.com/radzenhq/radzen-blazor">radzenhq/radzen-blazor</a>。</footer>
-<script>var ITEMS=[{"name": "DataGrid", "cat": "資料", "desc": "表格主力：排序、篩選、分頁、編輯。", "meta": "Data 類", "code": "<RadzenDataGrid Data=\"@rows\" />"}, {"name": "Scheduler", "cat": "資料", "desc": "行事曆排程檢視。", "meta": "Data 類", "code": "<RadzenScheduler Data=\"@events\" />"}, {"name": "Gantt", "cat": "資料", "desc": "甘特圖專案時程。", "meta": "Data 類", "code": "<RadzenGantt Data=\"@tasks\" />"}, {"name": "PivotDataGrid", "cat": "資料", "desc": "樞紐分析表。", "meta": "Data 類", "code": "<RadzenPivotDataGrid Data=\"@rows\" />"}, {"name": "Spreadsheet", "cat": "資料", "desc": "Excel 式試算表：公式、XLSX 匯入匯出。", "meta": "Data 類", "code": "<RadzenSpreadsheet />"}, {"name": "Charts 30+ 圖表", "cat": "資料", "desc": "Line/Bar/Pie/Candlestick 等，C# 畫 SVG、免 JS 圖表庫。", "meta": "Data 類", "code": "<RadzenChart><RadzenColumnSeries Data=\"@rows\" /></RadzenChart>"}, {"name": "Tree / TreeView", "cat": "資料", "desc": "樹狀結構顯示。", "meta": "Data/導覽", "code": "<RadzenTree Data=\"@nodes\" />"}, {"name": "AIChat", "cat": "AI", "desc": "AI 聊天：工具呼叫、核准、附件（Microsoft.Extensions.AI）。", "meta": "AI 類", "code": "<RadzenAIChat />"}, {"name": "AIPrompt / SmartPasteButton", "cat": "AI", "desc": "AI 提示與智慧貼上。", "meta": "AI 類", "code": "<RadzenAIPrompt />"}, {"name": "TextBox / TextArea / Password", "cat": "表單", "desc": "基本文字輸入。", "meta": "Forms 類", "code": "<RadzenTextBox @bind-Value=\"@name\" />"}, {"name": "Numeric / Mask", "cat": "表單", "desc": "數字與格式遮罩輸入。", "meta": "Forms 類", "code": "<RadzenNumeric @bind-Value=\"@qty\" />"}, {"name": "DatePicker / TimePicker", "cat": "表單", "desc": "日期與時間挑選。", "meta": "Forms 類", "code": "<RadzenDatePicker @bind-Value=\"@date\" />"}, {"name": "Dropdown / AutoComplete / ListBox", "cat": "表單", "desc": "下拉、自動完成、清單挑選。", "meta": "Forms 類", "code": "<RadzenDropDown Data=\"@options\" />"}, {"name": "CheckBox / RadioButtonList / Switch", "cat": "表單", "desc": "勾選、單選、開關。", "meta": "Forms 類", "code": "<RadzenSwitch @bind-Value=\"@on\" />"}, {"name": "Slider / Rating", "cat": "表單", "desc": "滑桿與星級評分。", "meta": "Forms 類", "code": "<RadzenSlider @bind-Value=\"@v\" />"}, {"name": "FileInput / Upload", "cat": "表單", "desc": "檔案挑選與上傳。", "meta": "Forms 類", "code": "<RadzenUpload Url=\"upload\" />"}, {"name": "HtmlEditor", "cat": "表單", "desc": "富文字編輯器。", "meta": "Forms 類", "code": "<RadzenHtmlEditor @bind-Value=\"@html\" />"}, {"name": "Button / SplitButton", "cat": "表單", "desc": "按鈕與分割按鈕。", "meta": "Forms 類", "code": "<RadzenButton Text=\"Hello World\" Click=\"@OnClick\" />"}, {"name": "Card / Panel / Fieldset", "cat": "版面", "desc": "卡片與面板容器。", "meta": "Layout 類", "code": "<RadzenCard>內容</RadzenCard>"}, {"name": "Tabs / Accordion / Steps", "cat": "版面", "desc": "分頁、手風琴、步驟條。", "meta": "Layout 類", "code": "<RadzenTabs><Tabs>...</Tabs></RadzenTabs>"}, {"name": "Dialog / Sidebar / Carousel", "cat": "版面", "desc": "對話框、側欄、輪播。", "meta": "Layout 類", "code": "<RadzenSidebar />"}, {"name": "Menu / PanelMenu / Breadcrumb", "cat": "導覽", "desc": "選單與麵包屑導覽。", "meta": "Navigation 類", "code": "<RadzenPanelMenu />"}, {"name": "Notification / Alert / Tooltip", "cat": "回饋", "desc": "通知、警告、提示泡泡。", "meta": "Feedback 類", "code": "NotificationService.Notify(...)"}, {"name": "ProgressBar / Badge / Skeleton", "cat": "回饋", "desc": "進度條、徽章、骨架載入。", "meta": "Feedback 類", "code": "<RadzenProgressBar Value=\"60\" />"}, {"name": "QRCode / Barcode", "cat": "工具", "desc": "QR Code 與條碼產生。", "meta": "Utility 類", "code": "<RadzenQRCode Value=\"https://example.com\" />"}, {"name": "Avatar / Gravatar / GoogleMap", "cat": "工具", "desc": "頭像與地圖。", "meta": "Utility 類", "code": "<RadzenAvatar Text=\"BB\" />"}, {"name": "9 種主題（明/暗）", "cat": "主題", "desc": "免費 Material/Standard/Default/Humanistic/Software；Pro 另有 4 種。", "meta": "Theming", "code": "<RadzenTheme Theme=\"material\" />"}, {"name": "Radzen Blazor Pro / Studio", "cat": "付費", "desc": "WYSIWYG IDE、VS 工具、MCP、進階主題、專屬支援（付費）。", "meta": "Pro", "code": "// Pro 為付費訂閱，本站不提供"}],picked=[];
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function render(){var q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('cat').value;
- var list=ITEMS.filter(function(x,i){return (!c||x.cat===c)&&(!q||(x.name+x.desc+x.cat).toLowerCase().includes(q))});
- document.getElementById('count').textContent='顯示 '+list.length+' / '+ITEMS.length+' 項（子集）';
- document.getElementById('items').innerHTML=list.map(function(x){var i=ITEMS.indexOf(x);var on=picked.includes(i);
- return '<div class=item onclick=detail('+i+')><span class=tag>'+esc(x.cat)+'</span><span class=tag>'+esc(x.meta)+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p><button onclick="event.stopPropagation();togglePick('+i+')">'+(on?'移出組裝':'加入組裝')+'</button></div>'}).join('')||'<p>查無符合項目，換個關鍵字試試。</p>';}
-function detail(i){var x=ITEMS[i];document.getElementById('detail').innerHTML='<h3>'+esc(x.name)+'</h3><p><span class=tag>'+esc(x.cat)+'</span><span class=tag>'+esc(x.meta)+'</span></p><p>'+esc(x.desc)+'</p><pre>'+esc(x.code)+'</pre><p class=muted>以上為依原版文件重述的子集說明與概念片段，非原版原始碼。</p>';}
-function togglePick(i){picked=picked.includes(i)?picked.filter(function(v){return v!==i}):picked.concat(i);render();buildOut();}
-function buildOut(){var head="@* 依原版文件組裝的 Razor 片段（mock，未安裝 Radzen.Blazor） *@\n@using Radzen\n@using Radzen.Blazor";var lines=picked.map(function(i,n){return ITEMS[i].code.replace('第X週','第'+(n+1)+'週')});
- document.getElementById('out').textContent=picked.length?head+'\n'+lines.join('\n'):'尚未加入任何項目：點卡片上的「加入組裝」。';
- document.getElementById('pickCount').textContent='已選 '+picked.length+' 項';}
-function copyOut(){var t=document.getElementById('out').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);document.getElementById('pickCount').textContent='已複製（共 '+picked.length+' 項）';}
-function clearPick(){picked=[];render();buildOut();}
-render();buildOut();var rows=[{name:'小明',dept:'工程',score:92},{name:'小華',dept:'設計',score:88},{name:'阿哲',dept:'工程',score:75},{name:'小芬',dept:'業務',score:95},{name:'大偉',dept:'業務',score:81}];var sortKey='name',asc=true,rating=4;
- function gridRender(){var q=(document.getElementById('gridQ').value||'').trim();var r=rows.filter(function(x){return !q||x.name.includes(q)||x.dept.includes(q)}).sort(function(a,b){return (a[sortKey]>b[sortKey]?1:-1)*(asc?1:-1)});
- document.getElementById('gridBody').innerHTML=r.map(function(x){return '<tr><td>'+x.name+'</td><td>'+x.dept+'</td><td>'+x.score+'</td></tr>'}).join('')||'<tr><td colspan=3>查無資料</td></tr>';}
- function gridSort(k){if(sortKey===k)asc=!asc;else{sortKey=k;asc=true}gridRender();}
- function drawStars(){document.getElementById('stars').innerHTML=[1,2,3,4,5].map(function(i){return '<button class=star onclick=setRating('+i+')>'+(i<=rating?'★':'☆')+'</button>'}).join('');}
- function setRating(i){rating=i;drawStars();toast('Rating = '+i);}
- function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2200);}
- function tabShow(i){document.getElementById('tabBody').textContent=i===0?'分頁內容一：Card / Panel 類版面元件。':'分頁內容二：Accordion / Steps 類版面元件。';}
- document.getElementById('bars').innerHTML=rows.map(function(x){return '<div class=barWrap><div class=bar style=height:'+x.score+'px></div><small>'+x.name+'</small></div>'}).join('');
- gridRender();drawStars();</script></body></html>
+<section class="card" id="grid"><h2>📊 1. RadzenDataGrid 資料表格（真排序／篩選／分頁）</h2>
+<p class="muted">42 筆商品資料（本站示範資料，非真實商家）。<b>點欄位標題</b>切換升序／降序；篩選框即時過濾；可勾選列、刪除勾選、新增一筆、匯出目前篩選結果成 CSV 下載。原版 DataGrid 還支援欄位拖曳、分組、虛擬捲動、行內編輯——本站重現核心迴圈，差異見覆蓋清單。</p>
+<div class="row">
+<input type="search" id="gSearch" placeholder="全域搜尋：試打「鍵盤」「3C」「耳機」…" style="flex:2;min-width:200px">
+<select id="gCat" style="flex:1;min-width:140px"><option value="">全部分類</option></select>
+<select id="gStock" style="flex:1;min-width:140px"><option value="">全部庫存狀態</option><option value="in">有庫存</option><option value="low">低庫存（&lt;20）</option><option value="out">缺貨</option></select>
+<label class="muted">每頁 <select id="gPageSize" style="width:auto"><option>5</option><option selected>10</option><option>20</option><option>50</option></select> 筆</label>
+</div>
+<div class="row"><span class="muted" id="gInfo"></span><span style="flex:1"></span>
+<button class="ghost small" id="gAdd">＋ 新增商品</button>
+<button class="ghost small" id="gDel">🗑 刪除勾選</button>
+<button class="small" id="gCsv">⬇ 匯出 CSV</button></div>
+<div class="tblwrap"><table id="gTable"></table></div>
+<div class="row pager"><button class="ghost small" id="gPrev">◀ 上一頁</button><span id="gPageInfo" class="muted"></span><button class="ghost small" id="gNext">下一頁 ▶</button>
+<span style="flex:1"></span><span class="muted" id="gSum"></span></div>
+<details><summary>這在 Blazor 裡怎麼寫？（對照程式碼）</summary>
+<pre>&lt;RadzenDataGrid Data="@products" TItem="Product"
+    AllowSorting="true" AllowFiltering="true"
+    AllowPaging="true" PageSize="10"
+    SelectionMode="DataGridSelectionMode.Multiple"
+    @bind-Value="@selected"&gt;
+  &lt;Columns&gt;
+    &lt;RadzenDataGridColumn TItem="Product" Property="Name" Title="商品" /&gt;
+    &lt;RadzenDataGridColumn TItem="Product" Property="Price" Title="售價"
+        FormatString="{0:C0}" /&gt;
+    &lt;RadzenDataGridColumn TItem="Product" Property="Stock" Title="庫存" /&gt;
+  &lt;/Columns&gt;
+&lt;/RadzenDataGrid&gt;</pre>
+<p class="muted">重點：排序、篩選、分頁都是元件內建，開 AllowSorting／AllowFiltering 就有，不用自己寫。本站用 JavaScript 重現同樣的操作感。</p></details>
+</section>
+<section class="card" id="form"><h2>📝 2. RadzenTemplateForm 表單驗證（真驗證）</h2>
+<p class="muted">故意把 Email 打錯、年齡填 200、密碼太短——欄位即時紅框＋中文錯誤訊息（對應原版的 RadzenRequiredValidator／EmailValidator／NumericRangeValidator）。全部填對按送出，會跳成功通知並產生對應的 Razor 程式碼。</p>
+<div class="grid2"><div>
+<label class="f">姓名 *</label><input type="text" id="fName" placeholder="例：王小明"><div class="msg" id="mName"></div>
+<label class="f">Email *</label><input type="email" id="fEmail" placeholder="you@example.com"><div class="msg" id="mEmail"></div>
+<label class="f">年齡（18–99）*</label><input type="number" id="fAge" placeholder="例：35"><div class="msg" id="mAge"></div>
+<label class="f">密碼（至少 8 碼，含英文+數字）*</label><input type="password" id="fPw"><div class="msg" id="mPw"></div>
+<div class="bar"><i id="pwBar" style="width:0%"></i></div><p class="muted" id="pwTxt">密碼強度：—</p>
+<label class="f">部門</label><select id="fDept"><option>資訊部</option><option>業務部</option><option>財務部</option><option>人資部</option></select>
+<label class="f">到職日期</label><input type="date" id="fDate">
+<label class="f">月薪期望（<span id="salVal">60,000</span> 元）</label><input type="range" id="fSal" min="30000" max="200000" step="5000" value="60000">
+<div class="row"><label><input type="checkbox" class="switch" id="fRemote" checked> 可遠端工作</label>
+<span>自評星級：<span id="stars"></span> <b id="starVal">3</b> 星</span></div>
+<div class="row"><button id="fSubmit">送出表單</button><button class="ghost" id="fReset">清空重填</button><span class="muted" id="fState"></span></div>
+<div id="fResult"></div>
+</div><div>
+<h3 style="margin-top:0">即時產生的 Razor 程式碼 <button class="ghost small" id="copyRazor">複製</button></h3>
+<pre id="razorOut"></pre>
+<p class="muted">你改任何欄位，右邊程式碼的預設值與驗證器就跟著變——這就是 Radzen 表單元件的寫法縮影：TemplateForm 包住欄位，每個欄位掛 Validator 元件，送出時框架統一驗證。</p>
+</div></div></section>
+<section class="card" id="chart"><h2>📈 3. RadzenChart 圖表（真重繪）</h2>
+<p class="muted">六個月營收資料，兩條系列（門市／電商）。切換圖表型態、開關系列、拉滑桿改六月數值，圖立刻重算重繪；滑鼠停在圖形上看數值。</p>
+<div class="row">
+<button class="small chartType" data-t="bar">長條圖</button><button class="ghost small chartType" data-t="line">折線圖</button><button class="ghost small chartType" data-t="pie">圓餅圖</button><button class="ghost small chartType" data-t="donut">甜甜圈圖</button>
+<label><input type="checkbox" id="sStore" checked> 門市</label><label><input type="checkbox" id="sOnline" checked> 電商</label>
+<button class="ghost small" id="cRandom">🎲 隨機一組數據</button></div>
+<div id="chartBox"></div>
+<div class="grid2"><div><label class="f">六月門市營收：<span id="cv1">128</span> 萬</label><input type="range" id="cSlider1" min="20" max="220" value="128"></div>
+<div><label class="f">六月電商營收：<span id="cv2">96</span> 萬</label><input type="range" id="cSlider2" min="20" max="220" value="96"></div></div>
+<p class="muted" id="chartSum"></p>
+<details><summary>Blazor 寫法對照</summary><pre>&lt;RadzenChart&gt;
+  &lt;RadzenColumnSeries Data="@revenue" CategoryProperty="Month"
+      ValueProperty="Store" Title="門市" /&gt;
+  &lt;RadzenLineSeries Data="@revenue" CategoryProperty="Month"
+      ValueProperty="Online" Title="電商" Smooth="true" /&gt;
+  &lt;RadzenValueAxis Formatter="@(v =&gt; v + "萬")" /&gt;
+&lt;/RadzenChart&gt;</pre>
+<p class="muted">換圖型就是換 Series 元件（Column／Line／Pie／Donut），資料不用改。本站用 SVG 真重繪同樣的切換。</p></details>
+</section>
+<section class="card" id="misc"><h2>🧩 4. 其他常用元件（每個都能操作）</h2>
+<h3>Tabs 分頁籤</h3>
+<div class="tabs" id="tabs"><button data-tab="0" class="on">總覽</button><button data-tab="1">訂單</button><button data-tab="2">設定</button></div>
+<div class="tabpane" id="tabPane"></div>
+<h3>Dialog 對話框＋Notification 通知</h3>
+<div class="row"><button id="openDlg">開啟確認對話框</button>
+<button class="ghost" id="toastOk">跳成功通知</button><button class="ghost" id="toastWarn">跳警告通知</button></div>
+<h3>AutoComplete 自動完成（打「台」試試）</h3>
+<input type="text" id="acInput" placeholder="輸入縣市關鍵字…" autocomplete="off"><div class="aclist" id="acList" style="display:none"></div>
+<p class="muted" id="acMsg"></p>
+<h3>Tree 樹狀選單（點 ▶ 展開）</h3>
+<div class="tree" id="treeBox"></div>
+<h3>Steps 步驟精靈</h3>
+<div class="steps" id="stepsBar"></div><div class="tabpane" id="stepPane"></div>
+<div class="row"><button class="ghost small" id="stepPrev">◀ 上一步</button><button class="small" id="stepNext">下一步 ▶</button></div>
+<h3>Scheduler 行事曆（本週，點空白格新增行程）</h3>
+<div class="row"><input type="text" id="evTitle" placeholder="行程名稱，例：客戶會議" style="flex:2;min-width:180px">
+<select id="evDay" style="flex:1;min-width:110px"><option value="0">週一</option><option value="1">週二</option><option value="2">週三</option><option value="3">週四</option><option value="4">週五</option></select>
+<button class="small" id="evAdd">＋ 加入行程</button></div>
+<div class="tblwrap"><table id="schedTable"></table></div>
+<p class="muted">點行程可刪除。原版 RadzenScheduler 支援日／週／月／年檢視與拖曳，本站重現週檢視新增刪除的核心迴圈。</p>
+<h3>ProgressBar 進度條</h3>
+<div class="bar"><i id="progBar" style="width:0%"></i></div>
+<div class="row"><button class="small" id="progRun">▶ 開始模擬上傳</button><span class="muted" id="progTxt">尚未開始</span></div>
+</section>
+<section class="card" id="learn"><h2>📚 5. 白話教學：Radzen 到底幫你省什麼？</h2>
+<details open><summary>Blazor 是什麼？為什麼需要元件庫？</summary><p>Blazor 是微軟的框架，讓你用 C#（而不是 JavaScript）寫網頁前端，程式碼在伺服器或瀏覽器 WebAssembly 裡跑。框架本身只給最基本的按鈕、輸入框；但企業系統要的是能排序篩選分頁的表格、行事曆、圖表、表單驗證——自己刻每個都要幾天。Radzen 把 160+ 個這種元件做好免費給你，拖進頁面、綁資料就能用，這就是它省的時間。</p></details>
+<details><summary>免費版跟付費的 Radzen Blazor Studio 差在哪？</summary><p>元件庫本身（radzen-blazor）是 MIT 開源、免費可商用，本站展示的就是它。付費的是 Studio：視覺化設計工具，拖拉排版、連資料庫自動產生 CRUD 頁面。不買 Studio 也能手寫 Razor 用全部元件，只是排版自己打。</p></details>
+<details><summary>DataGrid 為什麼是企業系統的命脈？</summary><p>後台系統八成畫面是「一張表＋搜尋＋編輯」。DataGrid 把排序、篩選、分頁、勾選、匯出、分組、行內編輯全包了，而且能接 EF Core 的 IQueryable 在資料庫端做分頁（資料十萬筆也不卡）。本站表格是瀏覽器端運算的教學版，操作感相同，效能路徑不同——這點誠實標明。</p></details>
+<details><summary>怎麼開始用真的 Radzen？</summary><p>① 建 Blazor 專案：<span class="kbd">dotnet new blazor</span> → ② 裝套件：<span class="kbd">dotnet add package Radzen.Blazor</span> → ③ Program.cs 註冊 <span class="kbd">builder.Services.AddRadzenComponents()</span> → ④ _Imports.razor 加 <span class="kbd">@using Radzen</span> 與 <span class="kbd">@using Radzen.Blazor</span> → ⑤ 頁面放 <span class="kbd">&lt;RadzenDataGrid&gt;</span> 綁資料。主題 CSS 記得引用，否則元件會沒樣式（新手最常踩的坑）。</p></details>
+<details><summary>跟其他 Blazor 元件庫怎麼選？</summary><p>常見對手：MudBlazor（Material 風、社群大）、Ant Design Blazor、Syncfusion／Telerik（付費、元件最全、支援好）。Radzen 的賣點：免費可商用、DataGrid／Scheduler／圖表這類企業元件齊全、有官方範例站可抄。選型看團隊熟悉度與授權預算，沒有絕對答案。</p></details>
+</section>
+<section class="card" id="cover"><h2>✅ 6. 覆蓋清單（誠實標示）</h2>
+<table><tr><th>原版規格項目</th><th>本站狀態</th><th>說明</th></tr>
+<tr><td>RadzenDataGrid（排序/篩選/分頁/勾選）</td><td>✅ 真互動</td><td>42 筆資料真排序篩選分頁、勾選刪除、新增、CSV 匯出；欄位拖曳/分組/虛擬捲動未重現（子集）</td></tr>
+<tr><td>TemplateForm＋Validators 表單驗證</td><td>✅ 真互動</td><td>必填/Email/年齡範圍/密碼強度即時驗證，送出產生摘要與 Razor 碼</td></tr>
+<tr><td>RadzenChart（長條/折線/圓餅/甜甜圈）</td><td>✅ 真互動</td><td>SVG 真重繪、系列開關、滑桿改值、隨機數據；原版 30+ 圖型本站做 4 種（子集）</td></tr>
+<tr><td>Tabs / Dialog / Notification / AutoComplete / Tree / Steps / ProgressBar</td><td>✅ 真互動</td><td>每個都能操作，非靜態示意圖</td></tr>
+<tr><td>Scheduler 行事曆</td><td>🟡 子集</td><td>週檢視新增/刪除；日/月/年檢視與拖曳未重現</td></tr>
+<tr><td>Gantt 甘特圖、Spreadsheet 試算表、其餘 140+ 元件</td><td>⛔ 未重現</td><td>本站做最常用的核心元件，其餘僅教學提及，不假裝有</td></tr>
+<tr><td>真的 Blazor / C# 執行</td><td>⛔ blocked</td><td>未安裝執行原版；靜態頁無 .NET runtime，本站以 JS 重現操作感</td></tr></table>
+<p class="muted">驗收方法：DataGrid 點「售價」標題應由低到高排序、再點一次反轉；搜尋「鍵盤」只剩鍵盤商品；表單 Email 打 abc 應紅框；圖表切圓餅應變圓餅、拉滑桿數字與圖同步變。</p>
+</section></main>
+<footer>Radzen Blazor 學習展示站（非原版軟體）｜原版 radzenhq/radzen-blazor（MIT）｜本站為教學重現</footer>
+<div class="toastbox" id="toastBox"></div>
+<div class="modalbg" id="modalBg"><div class="modal"><h3 style="margin-top:0">確認刪除？</h3><p>這是 Radzen Dialog 的重現：按「確定」跳成功通知，按「取消」關閉對話框。原版用 <span class="kbd">DialogService.Confirm()</span> 一行叫出。</p>
+<div class="row"><button id="dlgYes">確定</button><button class="ghost" id="dlgNo">取消</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(t,icon){const d=document.createElement("div");d.className="toast";d.textContent=(icon||"✅")+" "+t;$("toastBox").appendChild(d);setTimeout(()=>d.remove(),3200)}
+/* ===== DataGrid ===== */
+const CATS=["3C週邊","家電","生活用品","運動戶外","辦公文具"];
+const NAMES={ "3C週邊":["機械鍵盤","無線滑鼠","降噪耳機","USB-C 集線器","27吋螢幕","行動電源","藍牙喇叭","網路攝影機","固態硬碟 1TB","手機支架"],
+"家電":["空氣清淨機","掃地機器人","電鍋","除濕機","檯燈","電風扇","熱水壺","微波爐"],
+"生活用品":["保溫瓶","收納箱","毛巾組","雨傘","背包","水壺","床包組","香氛蠟燭"],
+"運動戶外":["瑜珈墊","啞鈴組","登山杖","帳篷","跑鞋","水壺腰包","護膝","腳踏車燈"],
+"辦公文具":["筆記本","鋼筆","訂書機","文件夾","白板筆","計算機","桌曆","便條紙"]};
+let products=[],pid=1;
+CATS.forEach(cat=>NAMES[cat].forEach((n,i)=>{const seed=(pid*37)%100;products.push({id:pid++,name:n,cat,price:199+((pid*613)%12000),stock:seed%7===0?0:5+((pid*29)%180),rating:(3.5+((pid*13)%15)/10).toFixed(1)})}));
+let sortKey="id",sortDir=1,page=1,checked=new Set();
+$("gCat").innerHTML='<option value="">全部分類</option>'+CATS.map(c=>`<option>${c}</option>`).join("");
+function filtered(){const q=$("gSearch").value.trim(),cat=$("gCat").value,st=$("gStock").value;
+ return products.filter(p=>(!q||p.name.includes(q)||p.cat.includes(q))&&(!cat||p.cat===cat)&&(!st||(st==="in"&&p.stock>0)||(st==="low"&&p.stock>0&&p.stock<20)||(st==="out"&&p.stock===0)))
+ .sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (typeof x==="number"?x-y:String(x).localeCompare(String(y),"zh-Hant"))*sortDir})}
+function renderGrid(){const rows=filtered(),size=+$("gPageSize").value,pages=Math.max(1,Math.ceil(rows.length/size));
+ if(page>pages)page=pages;const view=rows.slice((page-1)*size,page*size);
+ const cols=[["id","編號"],["name","商品"],["cat","分類"],["price","售價"],["stock","庫存"],["rating","評分"]];
+ $("gTable").innerHTML="<tr><th style='cursor:default'><input type='checkbox' id='chkAll'></th>"+cols.map(c=>`<th data-sort="${c[0]}">${c[1]} ${sortKey===c[0]?(sortDir>0?"▲":"▼"):""}</th>`).join("")+"<th style='cursor:default'>狀態</th></tr>"+
+ (view.length?view.map(p=>`<tr class="${checked.has(p.id)?"selrow":""}"><td><input type="checkbox" data-chk="${p.id}" ${checked.has(p.id)?"checked":""}></td><td>${p.id}</td><td><b>${p.name}</b></td><td>${p.cat}</td><td>NT$ ${p.price.toLocaleString()}</td><td>${p.stock}</td><td>⭐ ${p.rating}</td><td>${p.stock===0?'<span class="tag" style="background:#fee2e2;color:#b91c1c">缺貨</span>':p.stock<20?'<span class="tag" style="background:#fef3c7;color:#b45309">低庫存</span>':'<span class="tag" style="background:#dcfce7;color:#15803d">正常</span>'}</td></tr>`).join("")
+ :'<tr><td colspan="8" style="text-align:center;padding:24px">查無符合商品，換個關鍵字或清掉篩選試試。</td></tr>');
+ document.querySelectorAll("[data-sort]").forEach(th=>th.onclick=()=>{const k=th.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1}renderGrid()});
+ document.querySelectorAll("[data-chk]").forEach(c=>c.onchange=()=>{c.checked?checked.add(+c.dataset.chk):checked.delete(+c.dataset.chk);renderGrid()});
+ const ca=$("chkAll");if(ca)ca.onchange=()=>{view.forEach(p=>ca.checked?checked.add(p.id):checked.delete(p.id));renderGrid()};
+ $("gInfo").textContent=`共 ${products.length} 筆，篩選後 ${rows.length} 筆，已勾選 ${checked.size} 筆`;
+ $("gPageInfo").textContent=`第 ${page} / ${pages} 頁`;
+ $("gPrev").disabled=page<=1;$("gNext").disabled=page>=pages;
+ $("gSum").textContent=rows.length?`篩選結果總庫存金額 NT$ ${rows.reduce((a,p)=>a+p.price*p.stock,0).toLocaleString()}`:"";}
+["gSearch","gCat","gStock","gPageSize"].forEach(id=>$(id).addEventListener("input",()=>{page=1;renderGrid()}));
+$("gPrev").onclick=()=>{page--;renderGrid()};$("gNext").onclick=()=>{page++;renderGrid()};
+$("gAdd").onclick=()=>{const cat=CATS[Math.floor(Math.random()*CATS.length)];const p={id:pid++,name:"新商品 "+(pid-1),cat,price:499+Math.floor(Math.random()*3000),stock:20+Math.floor(Math.random()*80),rating:"4.5"};products.unshift(p);page=1;renderGrid();toast(`已新增「${p.name}」（${cat}），在表格最上方`,"➕")};
+$("gDel").onclick=()=>{if(!checked.size)return toast("先勾選要刪除的列","⚠️");const n=checked.size;products=products.filter(p=>!checked.has(p.id));checked.clear();renderGrid();toast(`已刪除 ${n} 筆商品`,"🗑")};
+$("gCsv").onclick=()=>{const rows=filtered();const csv="﻿編號,商品,分類,售價,庫存,評分\n"+rows.map(p=>[p.id,p.name,p.cat,p.price,p.stock,p.rating].join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="products.csv";a.click();toast(`已匯出 ${rows.length} 筆成 products.csv`,"⬇")};
+/* ===== 表單驗證 ===== */
+let star=3;
+function renderStars(){$("stars").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="star ${i<=star?"on":""}" data-star="${i}">★</button>`).join("");
+ document.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{star=+b.dataset.star;$("starVal").textContent=star;renderStars();renderRazor()})}
+function checkField(id,msgId,fn){const v=$(id).value.trim(),r=fn(v);$(id).classList.toggle("err",!r.ok);
+ $(msgId).className="msg "+(r.ok?"ok":"bad");$(msgId).textContent=r.text;return r.ok}
+function validate(showAll){let ok=true;
+ ok=checkField("fName","mName",v=>v.length>=2?{ok:true,text:"✓"}:{ok:false,text:"姓名至少 2 個字（RadzenRequiredValidator）"})&&ok;
+ ok=checkField("fEmail","mEmail",v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?{ok:true,text:"✓ Email 格式正確"}:{ok:false,text:"Email 格式不對，例：you@example.com（RadzenEmailValidator）"})&&ok;
+ ok=checkField("fAge","mAge",v=>{const n=+v;return v&&n>=18&&n<=99?{ok:true,text:"✓"}:{ok:false,text:"年齡需 18–99（RadzenNumericRangeValidator）"}})&&ok;
+ const pw=$("fPw").value;let score=0;if(pw.length>=8)score++;if(/[A-Za-z]/.test(pw)&&/\d/.test(pw))score++;if(/[^A-Za-z0-9]/.test(pw))score++;if(pw.length>=12)score++;
+ $("pwBar").style.width=(score*25)+"%";$("pwTxt").textContent="密碼強度：" + ["—","弱","中","強","非常強"][score] + (pw?"（"+pw.length+" 碼）":"");
+ ok=checkField("fPw","mPw",v=>v.length>=8&&/[A-Za-z]/.test(v)&&/\d/.test(v)?{ok:true,text:"✓ 密碼符合規則"}:{ok:false,text:"至少 8 碼且含英文+數字"})&&ok;
+ $("fState").textContent=ok?"✓ 全部驗證通過，可以送出":"尚有欄位未通過驗證";
+ return ok}
+function renderRazor(){const esc=s=>s.replace(/"/g,"&quot;");
+ $("razorOut").textContent=`<RadzenTemplateForm TItem="Employee" Data="@model" Submit="@OnSubmit">
+  <RadzenFormField Text="姓名">
+    <RadzenTextBox @bind-Value="@model.Name" Name="Name"
+        Value="${esc($("fName").value)}" />
+    <RadzenRequiredValidator Component="Name" Text="必填" />
+  </RadzenFormField>
+  <RadzenFormField Text="Email">
+    <RadzenTextBox @bind-Value="@model.Email" Name="Email"
+        Value="${esc($("fEmail").value)}" />
+    <RadzenEmailValidator Component="Email" Text="格式錯誤" />
+  </RadzenFormField>
+  <RadzenNumeric @bind-Value="@model.Age" Min="18" Max="99"
+      Value="${$("fAge").value||0}" />
+  <RadzenDropDown @bind-Value="@model.Dept"
+      Data="@departments" Value="${$("fDept").value}" />
+  <RadzenSlider @bind-Value="@model.Salary" Min="30000"
+      Max="200000" Step="5000" Value="${$("fSal").value}" />
+  <RadzenSwitch @bind-Value="@model.Remote"
+      Value="${$("fRemote").checked}" />
+  <RadzenRating @bind-Value="@model.Stars" Value="${star}" />
+  <RadzenButton ButtonType="ButtonType.Submit" Text="送出" />
+</RadzenTemplateForm>`}
+["fName","fEmail","fAge","fPw","fDept","fDate","fRemote"].forEach(id=>$(id).addEventListener("input",()=>{validate();renderRazor()}));
+$("fSal").addEventListener("input",()=>{$("salVal").textContent=(+$("fSal").value).toLocaleString();renderRazor()});
+$("fSubmit").onclick=()=>{if(!validate()){toast("表單有欄位未通過驗證，先修紅框處","⚠️");return}
+ $("fResult").innerHTML=`<div class="card" style="margin:12px 0;background:#f0fdf4;border-color:#bbf7d0"><b>✅ 送出成功（模擬）</b><br>
+ 姓名：${$("fName").value}｜Email：${$("fEmail").value}｜年齡：${$("fAge").value}｜部門：${$("fDept").value}<br>
+ 到職：${$("fDate").value||"未填"}｜月薪期望：NT$ ${(+$("fSal").value).toLocaleString()}｜遠端：${$("fRemote").checked?"可":"否"}｜自評：${star} 星</div>`;
+ toast("表單送出成功")};
+$("fReset").onclick=()=>{["fName","fEmail","fAge","fPw","fDate"].forEach(id=>$(id).value="");$("fResult").innerHTML="";validate();renderRazor();toast("已清空","🧹")};
+$("copyRazor").onclick=async()=>{try{await navigator.clipboard.writeText($("razorOut").textContent);toast("Razor 程式碼已複製")}catch(e){toast("複製失敗，請手動選取","⚠️")}};
+/* ===== 圖表 ===== */
+let chartType="bar",months=["一月","二月","三月","四月","五月","六月"],
+store=[82,74,95,88,110,128],online=[45,52,61,70,84,96];
+const COL={store:"#be185d",online:"#2563eb"};
+function drawChart(){const showS=$("sStore").checked,showO=$("sOnline").checked;
+ const series=[];if(showS)series.push({name:"門市",data:store,color:COL.store});if(showO)series.push({name:"電商",data:online,color:COL.online});
+ const W=860,H=340,pad=46;let svg="";
+ if(chartType==="pie"||chartType==="donut"){
+  const totals=months.map((m,i)=>(showS?store[i]:0)+(showO?online[i]:0)),sum=totals.reduce((a,b)=>a+b,0)||1;
+  const cols=["#be185d","#2563eb","#059669","#d97706","#7c3aed","#0891b2"];let ang=-Math.PI/2;const cx=280,cy=170,R=140,r=chartType==="donut"?78:0;
+  totals.forEach((v,i)=>{const a2=ang+v/sum*Math.PI*2,large=v/sum>0.5?1:0;
+   const x1=cx+R*Math.cos(ang),y1=cy+R*Math.sin(ang),x2=cx+R*Math.cos(a2),y2=cy+R*Math.sin(a2);
+   if(r){const ix1=cx+r*Math.cos(a2),iy1=cy+r*Math.sin(a2),ix2=cx+r*Math.cos(ang),iy2=cy+r*Math.sin(ang);
+    svg+=`<path d="M${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} L${ix1},${iy1} A${r},${r} 0 ${large} 0 ${ix2},${iy2} Z" fill="${cols[i]}"><title>${months[i]}：${v} 萬（${(v/sum*100).toFixed(1)}%）</title></path>`}
+   else svg+=`<path d="M${cx},${cy} L${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2} Z" fill="${cols[i]}"><title>${months[i]}：${v} 萬（${(v/sum*100).toFixed(1)}%）</title></path>`;
+   ang=a2});
+  svg+=months.map((m,i)=>`<rect x="470" y="${52+i*42}" width="18" height="18" rx="4" fill="${cols[i]}"/><text x="498" y="${67+i*42}" font-size="16">${m}：${totals[i]} 萬（${(totals[i]/sum*100).toFixed(1)}%）</text>`).join("");
+ }else{
+  const max=Math.max(50,...series.flatMap(s=>s.data))*1.15,bw=(W-pad*2)/6;
+  for(let g=0;g<=4;g++){const y=H-pad-(H-pad*2)*g/4;svg+=`<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="#f3d7e4"/><text x="4" y="${y+5}" font-size="13" fill="#7a5568">${Math.round(max*g/4)}</text>`}
+  months.forEach((m,i)=>{svg+=`<text x="${pad+bw*i+bw/2}" y="${H-14}" text-anchor="middle" font-size="15">${m}</text>`});
+  if(chartType==="bar"){series.forEach((s,si)=>{const w=bw/(series.length+0.6);
+   s.data.forEach((v,i)=>{const h=(H-pad*2)*v/max,x=pad+bw*i+bw*0.18+si*w,y=H-pad-h;
+    svg+=`<rect x="${x}" y="${y}" width="${w*0.86}" height="${h}" rx="4" fill="${s.color}"><title>${months[i]} ${s.name}：${v} 萬</title></rect><text x="${x+w*0.43}" y="${y-5}" text-anchor="middle" font-size="12" fill="${s.color}">${v}</text>`})})}
+  else series.forEach(s=>{const pts=s.data.map((v,i)=>[pad+bw*i+bw/2,H-pad-(H-pad*2)*v/max]);
+   svg+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${s.color}" stroke-width="3"/>`+
+   pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${s.color}"><title>${months[i]} ${s.name}：${s.data[i]} 萬</title></circle><text x="${p[0]}" y="${p[1]-10}" text-anchor="middle" font-size="12" fill="${s.color}">${s.data[i]}</text>`).join("")});
+  svg+=series.map((s,i)=>`<rect x="${pad+i*110}" y="8" width="16" height="16" rx="3" fill="${s.color}"/><text x="${pad+22+i*110}" y="22" font-size="15">${s.name}</text>`).join("");
+ }
+ $("chartBox").innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fffafc;border:1px solid var(--line);border-radius:11px">${svg}</svg>`;
+ const ts=store.reduce((a,b)=>a+b,0),to=online.reduce((a,b)=>a+b,0);
+ $("chartSum").textContent=`半年總計：門市 ${ts} 萬、電商 ${to} 萬、合計 ${ts+to} 萬；電商占比 ${(to/(ts+to)*100).toFixed(1)}%。六月門市 ${store[5]} 萬、電商 ${online[5]} 萬（拉下方滑桿即時改）。`;}
+document.querySelectorAll(".chartType").forEach(b=>b.onclick=()=>{chartType=b.dataset.t;
+ document.querySelectorAll(".chartType").forEach(x=>x.className=(x===b?"small chartType":"ghost small chartType"));drawChart()});
+["sStore","sOnline"].forEach(id=>$(id).onchange=drawChart);
+$("cSlider1").oninput=e=>{store[5]=+e.target.value;$("cv1").textContent=e.target.value;drawChart()};
+$("cSlider2").oninput=e=>{online[5]=+e.target.value;$("cv2").textContent=e.target.value;drawChart()};
+$("cRandom").onclick=()=>{store=store.map(()=>40+Math.floor(Math.random()*160));online=online.map(()=>30+Math.floor(Math.random()*140));
+ $("cSlider1").value=store[5];$("cv1").textContent=store[5];$("cSlider2").value=online[5];$("cv2").textContent=online[5];drawChart();toast("已換一組隨機數據","🎲")};
+/* ===== 其他元件 ===== */
+const TABDATA=[`<b>總覽</b>：本月營收 NT$ 2,240,000，訂單 1,284 筆，退貨率 1.2%。這是 RadzenTabs 的第一頁，點上方頁籤切換，內容即時換。`,
+`<b>訂單</b>：待出貨 37 筆、運送中 112 筆、已完成 1,135 筆。真實專案這裡會放一張 DataGrid。`,
+`<b>設定</b>：通知信箱、發票抬頭、API 金鑰都在這頁管理。Tabs 適合把同一物件的不同面向分頁呈現。`];
+function showTab(i){document.querySelectorAll("#tabs button").forEach((b,j)=>b.classList.toggle("on",i===j));$("tabPane").innerHTML=TABDATA[i]}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>showTab(+b.dataset.tab));showTab(0);
+$("openDlg").onclick=()=>$("modalBg").style.display="flex";
+$("dlgNo").onclick=()=>{$("modalBg").style.display="none";toast("已取消","↩️")};
+$("dlgYes").onclick=()=>{$("modalBg").style.display="none";toast("已確定執行（模擬刪除）","🗑")};
+$("toastOk").onclick=()=>toast("儲存成功（Radzen NotificationService.Notify）");
+$("toastWarn").onclick=()=>toast("庫存低於安全量，請補貨","⚠️");
+const CITIES=["台北市","新北市","桃園市","台中市","台南市","高雄市","基隆市","新竹市","嘉義市","台東縣","花蓮縣","宜蘭縣","南投縣","屏東縣","彰化縣","雲林縣"];
+$("acInput").addEventListener("input",e=>{const q=e.target.value.trim();const list=q?CITIES.filter(c=>c.includes(q)):[];
+ $("acList").style.display=list.length?"block":"none";
+ $("acList").innerHTML=list.map(c=>`<div data-city="${c}">${c}</div>`).join("");
+ document.querySelectorAll("[data-city]").forEach(d=>d.onclick=()=>{$("acInput").value=d.dataset.city;$("acList").style.display="none";$("acMsg").textContent="已選："+d.dataset.city+"（RadzenAutoComplete 選取事件）";toast("已選 "+d.dataset.city,"📍")})});
+const TREE=[["公司組織",[["資訊部",["後端組","前端組","維運組"]],["業務部",["北區","南區"]],["財務部",[]]]],["產品分類",[["3C週邊",[]],["家電",[]]]]];
+function treeHtml(nodes){return "<ul>"+nodes.map(n=>`<li>${n[1].length?`<span class="tog" data-tog>▶ ${n[0]}</span><span class="kids" style="display:none">${treeHtml(n[1].map(k=>Array.isArray(k)?k:[k,[]]))}</span>`:"• "+n[0]}</li>`).join("")+"</ul>"}
+$("treeBox").innerHTML=treeHtml(TREE);
+document.querySelectorAll("[data-tog]").forEach(t=>t.onclick=()=>{const k=t.nextElementSibling,open=k.style.display!=="none";k.style.display=open?"none":"block";t.textContent=(open?"▶ ":"▼ ")+t.textContent.slice(2)});
+const STEPS=["填基本資料","選方案","付款","完成"];let step=0;
+function renderStep(){$("stepsBar").innerHTML=STEPS.map((s,i)=>`<div class="stepdot ${i===step?"on":i<step?"done":""}">${i<step?"✓ ":""}${i+1}. ${s}</div>`).join("");
+ $("stepPane").innerHTML=`<b>步驟 ${step+1}／${STEPS.length}：${STEPS[step]}</b><p class="muted">${["姓名、Email、公司名稱。","Free／Pro／Enterprise 三種方案，Pro 最熱門。","信用卡或轉帳，支援電子發票。","帳號建立完成，歡迎信已寄出 🎉"][step]}</p>`;
+ $("stepPrev").disabled=step===0;$("stepNext").textContent=step===STEPS.length-1?"完成 ✓":"下一步 ▶"}
+$("stepPrev").onclick=()=>{if(step>0)step--;renderStep()};
+$("stepNext").onclick=()=>{if(step<STEPS.length-1)step++;else toast("精靈流程完成（RadzenSteps）","🎉");renderStep()};renderStep();
+let events=[{day:0,title:"週會"},{day:2,title:"客戶簡報"},{day:4,title:"版本發布"}];
+function renderSched(){const days=["週一","週二","週三","週四","週五"];
+ $("schedTable").innerHTML="<tr>"+days.map(d=>`<th style="cursor:default">${d}</th>`).join("")+"</tr><tr>"+
+ days.map((d,i)=>`<td style="vertical-align:top;min-width:130px">${events.filter(e=>e.day===i).map(e=>`<div class="tag" data-ev="${events.indexOf(e)}" style="cursor:pointer;display:block;margin:4px 0" title="點我刪除">📌 ${e.title} ✕</div>`).join("")||'<span class="muted">（空）</span>'}</td>`).join("")+"</tr>";
+ document.querySelectorAll("[data-ev]").forEach(el=>el.onclick=()=>{const t=events[+el.dataset.ev].title;events.splice(+el.dataset.ev,1);renderSched();toast("已刪除行程「"+t+"」","🗑")})}
+$("evAdd").onclick=()=>{const t=$("evTitle").value.trim();if(!t)return toast("先填行程名稱","⚠️");
+ events.push({day:+$("evDay").value,title:t});$("evTitle").value="";renderSched();toast("行程已加入","📅")};renderSched();
+let progTimer=null;
+$("progRun").onclick=()=>{let p=0;clearInterval(progTimer);$("progRun").disabled=true;
+ progTimer=setInterval(()=>{p=Math.min(100,p+Math.random()*14);$("progBar").style.width=p+"%";
+  $("progTxt").textContent=p<100?`上傳中… ${Math.floor(p)}%`:"上傳完成 100% ✓";
+  if(p>=100){clearInterval(progTimer);$("progRun").disabled=false;toast("上傳完成（RadzenProgressBar）","⬆")}},180)};
+renderGrid();renderStars();validate();renderRazor();drawChart();
+</script></body></html>

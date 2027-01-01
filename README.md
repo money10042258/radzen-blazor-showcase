@@ -1,5 +1,5 @@
 # radzen-blazor-showcase
 
-Radzen Blazor 元件庫展示站：表格表單圖表元件預覽，依原版文件重現，學習展示非原版軟體。
+Radzen元件DataGrid/Gantt/試算表/行事曆真互動，依原版文件重現，學習展示非原版軟體。
 
 本站依原專案公開文件/README 規格重現核心迴圈供學習展示，不是原版軟體，mock/示範/子集/blocked 項目在頁面內逐項標明。原專案版權歸原作者。
